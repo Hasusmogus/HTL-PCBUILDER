@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Style src="StartMenu.uss" />
+    <ui:VisualElement name="root" class="root">
+        <ui:Label text="PC-Bau Simulator" name="title" class="title" />
+
+        <ui:VisualElement name="main-panel" class="panel">
+            <ui:Button text="Spiel starten" name="start-button" class="menu-button" />
+            <ui:Button text="Schwierigkeitsgrad" name="difficulty-button" class="menu-button" />
+            <ui:Button text="Beenden" name="quit-button" class="menu-button" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="difficulty-panel" class="panel" style="display: none;">
+            <ui:Label text="Schwierigkeitsgrad wählen" class="subtitle" />
+            <ui:VisualElement name="difficulty-list" class="difficulty-list" />
+            <ui:Button text="Zurück" name="difficulty-back-button" class="menu-button menu-button--secondary" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="message-panel" class="panel" style="display: none;">
+            <ui:Label text="Noch nicht verfügbar" class="subtitle" />
+            <ui:Label name="message-label" class="message" />
+            <ui:Button text="OK" name="message-ok-button" class="menu-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
