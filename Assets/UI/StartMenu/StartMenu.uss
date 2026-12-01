@@ -1,0 +1,71 @@
+.root {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(24, 26, 32);
+}
+
+.title {
+    font-size: 64px;
+    -unity-font-style: bold;
+    color: rgb(235, 238, 245);
+    margin-bottom: 48px;
+}
+
+.subtitle {
+    font-size: 28px;
+    -unity-font-style: bold;
+    color: rgb(235, 238, 245);
+    -unity-text-align: middle-center;
+    margin-bottom: 16px;
+}
+
+.message {
+    font-size: 20px;
+    color: rgb(200, 204, 214);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    max-width: 480px;
+    margin-bottom: 24px;
+}
+
+.panel {
+    align-items: center;
+}
+
+.difficulty-list {
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.menu-button {
+    width: 360px;
+    height: 56px;
+    margin: 8px 0;
+    font-size: 22px;
+    color: rgb(235, 238, 245);
+    background-color: rgb(52, 58, 72);
+    border-width: 0;
+    border-radius: 8px;
+}
+
+.menu-button:hover {
+    background-color: rgb(70, 110, 200);
+}
+
+.menu-button:active {
+    background-color: rgb(50, 85, 160);
+}
+
+.menu-button--secondary {
+    background-color: rgb(38, 42, 52);
+}
+
+.menu-button--selected {
+    border-width: 2px;
+    border-color: rgb(110, 160, 255);
+}
+
+.menu-button--unavailable {
+    color: rgb(130, 136, 150);
+}
