@@ -1426,7 +1426,7 @@
       "manufacturer": "Seasonic",
       "name": "VERTEX GX-750",
       "model": "PSU_ATX_Modular",
-      "modelFile": "Blend/PSU.blend",
+      "modelFile": "Gltbs/PSU.glb",
       "formFactor": "ATX",
       "wattage": 750,
       "efficiency": "80 PLUS Gold",
@@ -1443,7 +1443,7 @@
         { "type": "EPS_PCIe_8pin", "label": "CPU / PCIe", "count": 4, "snaps": ["Snap_Modular_CPU_PCIe_0", "Snap_Modular_CPU_PCIe_1", "Snap_Modular_CPU_PCIe_2", "Snap_Modular_CPU_PCIe_3"] },
         { "type": "Peripheral_6pin", "label": "SATA / Molex", "count": 3, "snaps": ["Snap_Modular_Periph_0", "Snap_Modular_Periph_1", "Snap_Modular_Periph_2"] }
       ],
-      "notes": "Housing (150 x 86 x 160 mm), 135 mm fan and full modularity match the real VERTEX GX series. The socket layout follows the 3D model. No GLB export of this model exists yet, so modelFile points at the .blend source. Launched as ATX 3.0 with a 12VHPWR cable; later units ship a 12V-2x6 cable (same 16-pin socket). The model's embedded wattage property says 850."
+      "notes": "Housing (150 x 86 x 160 mm), 135 mm fan and full modularity match the real VERTEX GX series. The socket layout follows the 3D model. Launched as ATX 3.0 with a 12VHPWR cable; later units ship a 12V-2x6 cable (same 16-pin socket). The model's embedded wattage property says 850."
     },
     {
       "id": "psu-seasonic-vertex-gx-850",
@@ -1451,7 +1451,7 @@
       "manufacturer": "Seasonic",
       "name": "VERTEX GX-850",
       "model": "PSU_ATX_Modular",
-      "modelFile": "Blend/PSU.blend",
+      "modelFile": "Gltbs/PSU.glb",
       "formFactor": "ATX",
       "wattage": 850,
       "efficiency": "80 PLUS Gold",
@@ -1468,7 +1468,7 @@
         { "type": "EPS_PCIe_8pin", "label": "CPU / PCIe", "count": 4, "snaps": ["Snap_Modular_CPU_PCIe_0", "Snap_Modular_CPU_PCIe_1", "Snap_Modular_CPU_PCIe_2", "Snap_Modular_CPU_PCIe_3"] },
         { "type": "Peripheral_6pin", "label": "SATA / Molex", "count": 3, "snaps": ["Snap_Modular_Periph_0", "Snap_Modular_Periph_1", "Snap_Modular_Periph_2"] }
       ],
-      "notes": "Housing (150 x 86 x 160 mm), 135 mm fan and full modularity match the real VERTEX GX series. The socket layout follows the 3D model. No GLB export of this model exists yet, so modelFile points at the .blend source. Launched as ATX 3.0 with a 12VHPWR cable; later units ship a 12V-2x6 cable (same 16-pin socket)."
+      "notes": "Housing (150 x 86 x 160 mm), 135 mm fan and full modularity match the real VERTEX GX series. The socket layout follows the 3D model. Launched as ATX 3.0 with a 12VHPWR cable; later units ship a 12V-2x6 cable (same 16-pin socket)."
     },
     {
       "id": "psu-seasonic-vertex-gx-1000",
@@ -1476,7 +1476,7 @@
       "manufacturer": "Seasonic",
       "name": "VERTEX GX-1000",
       "model": "PSU_ATX_Modular",
-      "modelFile": "Blend/PSU.blend",
+      "modelFile": "Gltbs/PSU.glb",
       "formFactor": "ATX",
       "wattage": 1000,
       "efficiency": "80 PLUS Gold",
@@ -1493,7 +1493,7 @@
         { "type": "EPS_PCIe_8pin", "label": "CPU / PCIe", "count": 4, "snaps": ["Snap_Modular_CPU_PCIe_0", "Snap_Modular_CPU_PCIe_1", "Snap_Modular_CPU_PCIe_2", "Snap_Modular_CPU_PCIe_3"] },
         { "type": "Peripheral_6pin", "label": "SATA / Molex", "count": 3, "snaps": ["Snap_Modular_Periph_0", "Snap_Modular_Periph_1", "Snap_Modular_Periph_2"] }
       ],
-      "notes": "Housing (150 x 86 x 160 mm), 135 mm fan and full modularity match the real VERTEX GX series. The socket layout follows the 3D model. No GLB export of this model exists yet, so modelFile points at the .blend source. Launched as ATX 3.0 with a 12VHPWR cable; later units ship a 12V-2x6 cable (same 16-pin socket). The model's embedded wattage property says 850."
+      "notes": "Housing (150 x 86 x 160 mm), 135 mm fan and full modularity match the real VERTEX GX series. The socket layout follows the 3D model. Launched as ATX 3.0 with a 12VHPWR cable; later units ship a 12V-2x6 cable (same 16-pin socket). The model's embedded wattage property says 850."
     }
   ],
   "cpuCoolers": [
