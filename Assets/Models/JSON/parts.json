@@ -5,13 +5,15 @@
     "modelRoot": "Assets/Models",
     "updated": "2026-12-02",
     "notes": [
-      "modelFile is relative to modelRoot; model is the root node (GameObject) name inside that file.",
-      "Every 'snap' / '...Snap' value is the exact node name inside the part's model, including Blender's '.001' style suffixes.",
+      "modelFile is relative to modelRoot. model is the name of the GameObject Unity (glTFast) creates for that file, which is the file name without extension; the snap nodes are its children.",
+      "Every 'snap' / '...Snap' value is the exact node name inside the part's model, including Blender's '.001' style suffixes. The same snap can be named differently on different parts (Snap_SATA_Data on the SSD, Snap_SATA_Data.001 on the HDD), so always take the name from the part's own entry.",
+      "Cable plugs are matched to snap points by matesWith: the snap type, for gpu_power and psu_socket followed by ':' and the connector type. placeAtHint is the model's free-text hint, not a node name.",
       "Product names and performance data are real. Slots, ports, headers, snap points, sizes and clearances are taken from the 3D models' custom properties, because the models are generic 'class' parts; an entry's notes field lists where the named real product differs.",
       "Type strings (socket, memoryType, snap types, connector types, form factors) use the same spelling as the models' custom properties.",
       "Capacity, speed, wattage and similar values in this file replace the example values embedded in the models (capacity_gb, rpm_max, wattage ...).",
-      "0, false and \"\" mean 'not applicable' or 'none'. Units are in the key names (Mm, W, Gb, Mhz, Ghz, MBs = MB/s, Usd).",
-      "launchPriceUsd is the manufacturer's list price at launch in US dollars (CPUs and GPUs only)."
+      "0, false and \"\" mean 'not applicable', 'none' or 'not specified'. Units are in the key names (Mm, W, Gb, Mhz, Ghz, MBs = MB/s, Usd).",
+      "launchPriceUsd is the manufacturer's list price at launch in US dollars (CPUs and GPUs only).",
+      "memory.timings is display text as published by the manufacturer (some list three values); use casLatency and speedMhz for comparisons. memory.heightMm is the model's height, productHeightMm the real module's."
     ]
   },
   "cpus": [
@@ -25,6 +27,7 @@
       "socket": "AM4",
       "package": "PGA",
       "contacts": 1331,
+      "coolerContactSnap": "CPU_AM4_Snap_Cooler_Contact",
       "series": "Ryzen 5000G",
       "architecture": "Zen 3 (Cezanne)",
       "process": "TSMC 7 nm",
@@ -59,6 +62,7 @@
       "socket": "AM4",
       "package": "PGA",
       "contacts": 1331,
+      "coolerContactSnap": "CPU_AM4_Snap_Cooler_Contact",
       "series": "Ryzen 5000",
       "architecture": "Zen 3 (Vermeer)",
       "process": "TSMC 7 nm",
@@ -93,6 +97,7 @@
       "socket": "AM4",
       "package": "PGA",
       "contacts": 1331,
+      "coolerContactSnap": "CPU_AM4_Snap_Cooler_Contact",
       "series": "Ryzen 5000",
       "architecture": "Zen 3 (Vermeer)",
       "process": "TSMC 7 nm",
@@ -127,6 +132,7 @@
       "socket": "AM4",
       "package": "PGA",
       "contacts": 1331,
+      "coolerContactSnap": "CPU_AM4_Snap_Cooler_Contact",
       "series": "Ryzen 5000",
       "architecture": "Zen 3 (Vermeer)",
       "process": "TSMC 7 nm",
@@ -161,6 +167,7 @@
       "socket": "AM5",
       "package": "LGA",
       "contacts": 1718,
+      "coolerContactSnap": "CPU_AM5_Snap_Cooler_Contact",
       "series": "Ryzen 7000",
       "architecture": "Zen 4 (Raphael)",
       "process": "TSMC 5 nm",
@@ -195,6 +202,7 @@
       "socket": "AM5",
       "package": "LGA",
       "contacts": 1718,
+      "coolerContactSnap": "CPU_AM5_Snap_Cooler_Contact",
       "series": "Ryzen 7000",
       "architecture": "Zen 4 (Raphael)",
       "process": "TSMC 5 nm",
@@ -229,6 +237,7 @@
       "socket": "AM5",
       "package": "LGA",
       "contacts": 1718,
+      "coolerContactSnap": "CPU_AM5_Snap_Cooler_Contact",
       "series": "Ryzen 9000",
       "architecture": "Zen 5 (Granite Ridge)",
       "process": "TSMC 4 nm",
@@ -263,6 +272,7 @@
       "socket": "AM5",
       "package": "LGA",
       "contacts": 1718,
+      "coolerContactSnap": "CPU_AM5_Snap_Cooler_Contact",
       "series": "Ryzen 9000",
       "architecture": "Zen 5 (Granite Ridge)",
       "process": "TSMC 4 nm",
@@ -297,6 +307,7 @@
       "socket": "LGA1700",
       "package": "LGA",
       "contacts": 1700,
+      "coolerContactSnap": "CPU_LGA1700_Snap_Cooler_Contact",
       "series": "Core 12th Gen",
       "architecture": "Alder Lake",
       "process": "Intel 7",
@@ -331,6 +342,7 @@
       "socket": "LGA1700",
       "package": "LGA",
       "contacts": 1700,
+      "coolerContactSnap": "CPU_LGA1700_Snap_Cooler_Contact",
       "series": "Core 13th Gen",
       "architecture": "Raptor Lake",
       "process": "Intel 7",
@@ -365,6 +377,7 @@
       "socket": "LGA1700",
       "package": "LGA",
       "contacts": 1700,
+      "coolerContactSnap": "CPU_LGA1700_Snap_Cooler_Contact",
       "series": "Core 14th Gen",
       "architecture": "Raptor Lake Refresh",
       "process": "Intel 7",
@@ -399,6 +412,7 @@
       "socket": "LGA1700",
       "package": "LGA",
       "contacts": 1700,
+      "coolerContactSnap": "CPU_LGA1700_Snap_Cooler_Contact",
       "series": "Core 14th Gen",
       "architecture": "Raptor Lake Refresh",
       "process": "Intel 7",
@@ -433,6 +447,7 @@
       "socket": "LGA1851",
       "package": "LGA",
       "contacts": 1851,
+      "coolerContactSnap": "CPU_LGA1851_Snap_Cooler_Contact",
       "series": "Core Ultra 200S",
       "architecture": "Arrow Lake",
       "process": "TSMC N3B",
@@ -467,6 +482,7 @@
       "socket": "LGA1851",
       "package": "LGA",
       "contacts": 1851,
+      "coolerContactSnap": "CPU_LGA1851_Snap_Cooler_Contact",
       "series": "Core Ultra 200S",
       "architecture": "Arrow Lake",
       "process": "TSMC N3B",
@@ -501,6 +517,7 @@
       "socket": "LGA1851",
       "package": "LGA",
       "contacts": 1851,
+      "coolerContactSnap": "CPU_LGA1851_Snap_Cooler_Contact",
       "series": "Core Ultra 200S",
       "architecture": "Arrow Lake",
       "process": "TSMC N3B",
@@ -553,8 +570,8 @@
       "coolerHoleSpacingMm": "54x90",
       "coolerMountKit": "CPUCooler_Mount_AM4",
       "m2Slots": [
-        { "snap": "Snap_M2_0", "interface": "PCIe 4.0 x4 NVMe", "pcieGen": "4.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
-        { "snap": "Snap_M2_1", "interface": "PCIe 3.0 x4 NVMe / SATA", "pcieGen": "3.0", "pcieLanes": 4, "sata": true, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true }
+        { "snap": "Snap_M2_0", "interfaceName": "PCIe 4.0 x4 NVMe", "pcieGen": "4.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
+        { "snap": "Snap_M2_1", "interfaceName": "PCIe 3.0 x4 NVMe / SATA", "pcieGen": "3.0", "pcieLanes": 4, "sata": true, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true }
       ],
       "sataPorts": 4,
       "sataSnaps": ["Snap_SATA_0", "Snap_SATA_1", "Snap_SATA_2", "Snap_SATA_3"],
@@ -619,9 +636,9 @@
       "coolerHoleSpacingMm": "54x90",
       "coolerMountKit": "CPUCooler_Mount_AM5",
       "m2Slots": [
-        { "snap": "Snap_M2_0", "interface": "PCIe 5.0 x4 NVMe", "pcieGen": "5.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
-        { "snap": "Snap_M2_1", "interface": "PCIe 4.0 x4 NVMe", "pcieGen": "4.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
-        { "snap": "Snap_M2_2", "interface": "PCIe 4.0 x4 NVMe / SATA", "pcieGen": "4.0", "pcieLanes": 4, "sata": true, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true }
+        { "snap": "Snap_M2_0", "interfaceName": "PCIe 5.0 x4 NVMe", "pcieGen": "5.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
+        { "snap": "Snap_M2_1", "interfaceName": "PCIe 4.0 x4 NVMe", "pcieGen": "4.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
+        { "snap": "Snap_M2_2", "interfaceName": "PCIe 4.0 x4 NVMe / SATA", "pcieGen": "4.0", "pcieLanes": 4, "sata": true, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true }
       ],
       "sataPorts": 4,
       "sataSnaps": ["Snap_SATA_0", "Snap_SATA_1", "Snap_SATA_2", "Snap_SATA_3"],
@@ -685,9 +702,9 @@
       "coolerHoleSpacingMm": "78x78",
       "coolerMountKit": "CPUCooler_Mount_Intel",
       "m2Slots": [
-        { "snap": "Snap_M2_0", "interface": "PCIe 4.0 x4 NVMe (CPU)", "pcieGen": "4.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
-        { "snap": "Snap_M2_1", "interface": "PCIe 4.0 x4 NVMe", "pcieGen": "4.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
-        { "snap": "Snap_M2_2", "interface": "PCIe 4.0 x4 NVMe / SATA", "pcieGen": "4.0", "pcieLanes": 4, "sata": true, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": false }
+        { "snap": "Snap_M2_0", "interfaceName": "PCIe 4.0 x4 NVMe (CPU)", "pcieGen": "4.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
+        { "snap": "Snap_M2_1", "interfaceName": "PCIe 4.0 x4 NVMe", "pcieGen": "4.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
+        { "snap": "Snap_M2_2", "interfaceName": "PCIe 4.0 x4 NVMe / SATA", "pcieGen": "4.0", "pcieLanes": 4, "sata": true, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": false }
       ],
       "sataPorts": 6,
       "sataSnaps": ["Snap_SATA_0", "Snap_SATA_1", "Snap_SATA_2", "Snap_SATA_3", "Snap_SATA_4", "Snap_SATA_5"],
@@ -724,7 +741,7 @@
       "thunderbolt": "",
       "ioShield": "integrated",
       "launchYear": 2022,
-      "notes": "Slots, ports and headers describe the 3D model (generic Z790 DDR4 ATX board). The real PRO Z790-P DDR4 differs: 4 M.2 slots (all PCIe 4.0 x4) and, next to the main PCIe 5.0 x16 slot, one PCIe 4.0 x16-length slot plus two PCIe 3.0 x1 slots."
+      "notes": "Slots, ports and headers describe the 3D model (generic Z790 DDR4 ATX board). The real PRO Z790-P DDR4 differs: 4 M.2 slots (all PCIe 4.0 x4). The expansion slots match MSI's datasheet (1x PCIe 5.0 x16, 1x PCIe 4.0 x16, 2x PCIe 3.0 x1); the model shows one of the x1 slots in x16 length."
     },
     {
       "id": "mb-msi-pro-z890-p-wifi",
@@ -752,9 +769,9 @@
       "coolerHoleSpacingMm": "78x78",
       "coolerMountKit": "CPUCooler_Mount_Intel",
       "m2Slots": [
-        { "snap": "Snap_M2_0", "interface": "PCIe 5.0 x4 NVMe (CPU)", "pcieGen": "5.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
-        { "snap": "Snap_M2_1", "interface": "PCIe 4.0 x4 NVMe (CPU)", "pcieGen": "4.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
-        { "snap": "Snap_M2_2", "interface": "PCIe 4.0 x4 NVMe / SATA", "pcieGen": "4.0", "pcieLanes": 4, "sata": true, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true }
+        { "snap": "Snap_M2_0", "interfaceName": "PCIe 5.0 x4 NVMe (CPU)", "pcieGen": "5.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
+        { "snap": "Snap_M2_1", "interfaceName": "PCIe 4.0 x4 NVMe (CPU)", "pcieGen": "4.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
+        { "snap": "Snap_M2_2", "interfaceName": "PCIe 4.0 x4 NVMe / SATA", "pcieGen": "4.0", "pcieLanes": 4, "sata": true, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true }
       ],
       "sataPorts": 4,
       "sataSnaps": ["Snap_SATA_0", "Snap_SATA_1", "Snap_SATA_2", "Snap_SATA_3"],
@@ -814,7 +831,8 @@
       "timings": "16-18-18-36",
       "voltageV": 1.35,
       "profile": "XMP 2.0",
-      "heightMm": 34.0
+      "heightMm": 34.5,
+      "productHeightMm": 34.0
     },
     {
       "id": "ram-corsair-vengeance-lpx-32gb-ddr4-3200-cl16",
@@ -835,7 +853,8 @@
       "timings": "16-20-20-38",
       "voltageV": 1.35,
       "profile": "XMP 2.0",
-      "heightMm": 34.0
+      "heightMm": 34.5,
+      "productHeightMm": 34.0
     },
     {
       "id": "ram-gskill-ripjaws-v-32gb-ddr4-3600-cl16",
@@ -856,7 +875,8 @@
       "timings": "16-19-19-39",
       "voltageV": 1.35,
       "profile": "XMP 2.0",
-      "heightMm": 42.0
+      "heightMm": 34.5,
+      "productHeightMm": 42.0
     },
     {
       "id": "ram-corsair-vengeance-32gb-ddr5-6000-cl30",
@@ -877,7 +897,8 @@
       "timings": "30-36-36-76",
       "voltageV": 1.4,
       "profile": "XMP 3.0",
-      "heightMm": 35.0
+      "heightMm": 40.0,
+      "productHeightMm": 35.0
     },
     {
       "id": "ram-gskill-flare-x5-32gb-ddr5-6000-cl30",
@@ -898,7 +919,8 @@
       "timings": "30-38-38-96",
       "voltageV": 1.35,
       "profile": "AMD EXPO",
-      "heightMm": 33.0
+      "heightMm": 40.0,
+      "productHeightMm": 33.0
     },
     {
       "id": "ram-kingston-fury-beast-32gb-ddr5-5600-cl36",
@@ -919,7 +941,8 @@
       "timings": "36-38-38",
       "voltageV": 1.25,
       "profile": "AMD EXPO / XMP 3.0",
-      "heightMm": 34.9
+      "heightMm": 40.0,
+      "productHeightMm": 34.9
     }
   ],
   "gpus": [
@@ -1061,7 +1084,8 @@
       "partNumber": "MZ-V8P1T0BW",
       "type": "m2_nvme",
       "formFactor": "M.2 2280",
-      "interface": "PCIe 4.0 x4 NVMe",
+      "interfaceName": "PCIe 4.0 x4 NVMe",
+      "m2Size": "2280",
       "m2Key": "M",
       "capacityGb": 1000,
       "seqReadMBs": 7000,
@@ -1074,7 +1098,9 @@
       "recording": "",
       "mountSnapType": "m2",
       "needsSataDataCable": false,
-      "needsSataPowerCable": false
+      "needsSataPowerCable": false,
+      "sataDataSnap": "",
+      "sataPowerSnap": ""
     },
     {
       "id": "ssd-wd-black-sn850x-1tb",
@@ -1086,7 +1112,8 @@
       "partNumber": "WDS100T2X0E",
       "type": "m2_nvme",
       "formFactor": "M.2 2280",
-      "interface": "PCIe 4.0 x4 NVMe",
+      "interfaceName": "PCIe 4.0 x4 NVMe",
+      "m2Size": "2280",
       "m2Key": "M",
       "capacityGb": 1000,
       "seqReadMBs": 7300,
@@ -1099,7 +1126,9 @@
       "recording": "",
       "mountSnapType": "m2",
       "needsSataDataCable": false,
-      "needsSataPowerCable": false
+      "needsSataPowerCable": false,
+      "sataDataSnap": "",
+      "sataPowerSnap": ""
     },
     {
       "id": "ssd-crucial-p3-plus-1tb",
@@ -1111,7 +1140,8 @@
       "partNumber": "CT1000P3PSSD8",
       "type": "m2_nvme",
       "formFactor": "M.2 2280",
-      "interface": "PCIe 4.0 x4 NVMe",
+      "interfaceName": "PCIe 4.0 x4 NVMe",
+      "m2Size": "2280",
       "m2Key": "M",
       "capacityGb": 1000,
       "seqReadMBs": 5000,
@@ -1124,7 +1154,9 @@
       "recording": "",
       "mountSnapType": "m2",
       "needsSataDataCable": false,
-      "needsSataPowerCable": false
+      "needsSataPowerCable": false,
+      "sataDataSnap": "",
+      "sataPowerSnap": ""
     },
     {
       "id": "ssd-samsung-970-evo-plus-1tb",
@@ -1136,7 +1168,8 @@
       "partNumber": "MZ-V7S1T0BW",
       "type": "m2_nvme",
       "formFactor": "M.2 2280",
-      "interface": "PCIe 3.0 x4 NVMe",
+      "interfaceName": "PCIe 3.0 x4 NVMe",
+      "m2Size": "2280",
       "m2Key": "M",
       "capacityGb": 1000,
       "seqReadMBs": 3500,
@@ -1149,7 +1182,9 @@
       "recording": "",
       "mountSnapType": "m2",
       "needsSataDataCable": false,
-      "needsSataPowerCable": false
+      "needsSataPowerCable": false,
+      "sataDataSnap": "",
+      "sataPowerSnap": ""
     },
     {
       "id": "ssd-crucial-t700-1tb",
@@ -1161,7 +1196,8 @@
       "partNumber": "CT1000T700SSD3",
       "type": "m2_nvme",
       "formFactor": "M.2 2280",
-      "interface": "PCIe 5.0 x4 NVMe",
+      "interfaceName": "PCIe 5.0 x4 NVMe",
+      "m2Size": "2280",
       "m2Key": "M",
       "capacityGb": 1000,
       "seqReadMBs": 11700,
@@ -1174,7 +1210,9 @@
       "recording": "",
       "mountSnapType": "m2",
       "needsSataDataCable": false,
-      "needsSataPowerCable": false
+      "needsSataPowerCable": false,
+      "sataDataSnap": "",
+      "sataPowerSnap": ""
     },
     {
       "id": "ssd-samsung-870-evo-1tb",
@@ -1186,7 +1224,8 @@
       "partNumber": "MZ-77E1T0B/EU",
       "type": "sata_ssd",
       "formFactor": "2.5in",
-      "interface": "SATA III",
+      "interfaceName": "SATA III",
+      "m2Size": "",
       "m2Key": "",
       "capacityGb": 1000,
       "seqReadMBs": 560,
@@ -1199,7 +1238,9 @@
       "recording": "",
       "mountSnapType": "drive_25",
       "needsSataDataCable": true,
-      "needsSataPowerCable": true
+      "needsSataPowerCable": true,
+      "sataDataSnap": "Snap_SATA_Data",
+      "sataPowerSnap": "Snap_SATA_Power"
     },
     {
       "id": "ssd-crucial-mx500-1tb",
@@ -1211,7 +1252,8 @@
       "partNumber": "CT1000MX500SSD1",
       "type": "sata_ssd",
       "formFactor": "2.5in",
-      "interface": "SATA III",
+      "interfaceName": "SATA III",
+      "m2Size": "",
       "m2Key": "",
       "capacityGb": 1000,
       "seqReadMBs": 560,
@@ -1224,7 +1266,9 @@
       "recording": "",
       "mountSnapType": "drive_25",
       "needsSataDataCable": true,
-      "needsSataPowerCable": true
+      "needsSataPowerCable": true,
+      "sataDataSnap": "Snap_SATA_Data",
+      "sataPowerSnap": "Snap_SATA_Power"
     },
     {
       "id": "ssd-kingston-a400-480gb",
@@ -1236,7 +1280,8 @@
       "partNumber": "SA400S37/480G",
       "type": "sata_ssd",
       "formFactor": "2.5in",
-      "interface": "SATA III",
+      "interfaceName": "SATA III",
+      "m2Size": "",
       "m2Key": "",
       "capacityGb": 480,
       "seqReadMBs": 500,
@@ -1249,7 +1294,9 @@
       "recording": "",
       "mountSnapType": "drive_25",
       "needsSataDataCable": true,
-      "needsSataPowerCable": true
+      "needsSataPowerCable": true,
+      "sataDataSnap": "Snap_SATA_Data",
+      "sataPowerSnap": "Snap_SATA_Power"
     },
     {
       "id": "hdd-wd-black-4tb",
@@ -1261,7 +1308,8 @@
       "partNumber": "WD4005FZBX",
       "type": "sata_hdd",
       "formFactor": "3.5in",
-      "interface": "SATA III",
+      "interfaceName": "SATA III",
+      "m2Size": "",
       "m2Key": "",
       "capacityGb": 4000,
       "seqReadMBs": 202,
@@ -1274,7 +1322,9 @@
       "recording": "CMR",
       "mountSnapType": "drive_35",
       "needsSataDataCable": true,
-      "needsSataPowerCable": true
+      "needsSataPowerCable": true,
+      "sataDataSnap": "Snap_SATA_Data.001",
+      "sataPowerSnap": "Snap_SATA_Power.001"
     },
     {
       "id": "hdd-seagate-ironwolf-4tb",
@@ -1286,7 +1336,8 @@
       "partNumber": "ST4000VN006",
       "type": "sata_hdd",
       "formFactor": "3.5in",
-      "interface": "SATA III",
+      "interfaceName": "SATA III",
+      "m2Size": "",
       "m2Key": "",
       "capacityGb": 4000,
       "seqReadMBs": 202,
@@ -1299,7 +1350,9 @@
       "recording": "CMR",
       "mountSnapType": "drive_35",
       "needsSataDataCable": true,
-      "needsSataPowerCable": true
+      "needsSataPowerCable": true,
+      "sataDataSnap": "Snap_SATA_Data.001",
+      "sataPowerSnap": "Snap_SATA_Power.001"
     },
     {
       "id": "hdd-seagate-barracuda-2tb",
@@ -1311,7 +1364,8 @@
       "partNumber": "ST2000DM008",
       "type": "sata_hdd",
       "formFactor": "3.5in",
-      "interface": "SATA III",
+      "interfaceName": "SATA III",
+      "m2Size": "",
       "m2Key": "",
       "capacityGb": 2000,
       "seqReadMBs": 220,
@@ -1324,7 +1378,9 @@
       "recording": "SMR",
       "mountSnapType": "drive_35",
       "needsSataDataCable": true,
-      "needsSataPowerCable": true
+      "needsSataPowerCable": true,
+      "sataDataSnap": "Snap_SATA_Data.001",
+      "sataPowerSnap": "Snap_SATA_Power.001"
     }
   ],
   "networkCards": [
@@ -1362,7 +1418,7 @@
       "category": "case",
       "manufacturer": "Corsair",
       "name": "4000D Airflow",
-      "model": "PCCase_Mid01",
+      "model": "PCCase_Mid",
       "modelFile": "Gltbs/PCCase_Mid.glb",
       "partNumber": "CC-9011200-WW",
       "formFactor": "mid_tower",
@@ -1425,7 +1481,7 @@
       "category": "psu",
       "manufacturer": "Seasonic",
       "name": "VERTEX GX-750",
-      "model": "PSU_ATX_Modular",
+      "model": "PSU",
       "modelFile": "Gltbs/PSU.glb",
       "formFactor": "ATX",
       "wattage": 750,
@@ -1450,7 +1506,7 @@
       "category": "psu",
       "manufacturer": "Seasonic",
       "name": "VERTEX GX-850",
-      "model": "PSU_ATX_Modular",
+      "model": "PSU",
       "modelFile": "Gltbs/PSU.glb",
       "formFactor": "ATX",
       "wattage": 850,
@@ -1475,7 +1531,7 @@
       "category": "psu",
       "manufacturer": "Seasonic",
       "name": "VERTEX GX-1000",
-      "model": "PSU_ATX_Modular",
+      "model": "PSU",
       "modelFile": "Gltbs/PSU.glb",
       "formFactor": "ATX",
       "wattage": 1000,
@@ -1626,8 +1682,8 @@
       "suppliedWith": "psu",
       "connects": "PSU Snap_Modular_MB24 -> board Snap_Power_ATX24",
       "plugs": [
-        { "node": "Plug_Board_ATX24", "end": "board", "matesWith": "power_atx24", "placeAt": "Snap_Power_ATX24" },
-        { "node": "Plug_PSU_ATX24", "end": "psu", "matesWith": "psu_socket:ATX_24pin", "placeAt": "Snap_Modular_MB24" }
+        { "node": "Plug_Board_ATX24", "end": "board", "matesWith": "power_atx24", "placeAtHint": "Snap_Power_ATX24" },
+        { "node": "Plug_PSU_ATX24", "end": "psu", "matesWith": "psu_socket:ATX_24pin", "placeAtHint": "Snap_Modular_MB24" }
       ],
       "segments": ["Seg_ATX24"],
       "notes": ""
@@ -1647,9 +1703,9 @@
       "suppliedWith": "psu",
       "connects": "PSU Snap_Modular_CPU_PCIe_k -> board Snap_Power_EPS8* (or EPS4 with one half)",
       "plugs": [
-        { "node": "Plug_Board_EPS4", "end": "board", "matesWith": "power_eps4", "placeAt": "Snap_Power_EPS4" },
-        { "node": "Plug_Board_EPS8", "end": "board", "matesWith": "power_eps8", "placeAt": "Snap_Power_EPS8 / Snap_Power_EPS8_0 / Snap_Power_EPS8_1" },
-        { "node": "Plug_PSU_8pin", "end": "psu", "matesWith": "psu_socket:EPS_PCIe_8pin", "placeAt": "Snap_Modular_CPU_PCIe_0..3" }
+        { "node": "Plug_Board_EPS4", "end": "board", "matesWith": "power_eps4", "placeAtHint": "Snap_Power_EPS4" },
+        { "node": "Plug_Board_EPS8", "end": "board", "matesWith": "power_eps8", "placeAtHint": "Snap_Power_EPS8 / Snap_Power_EPS8_0 / Snap_Power_EPS8_1" },
+        { "node": "Plug_PSU_8pin", "end": "psu", "matesWith": "psu_socket:EPS_PCIe_8pin", "placeAtHint": "Snap_Modular_CPU_PCIe_0..3" }
       ],
       "segments": ["Seg_EPS4", "Seg_EPS8"],
       "notes": "Splits into two 4-pin halves; one half fits a 4-pin CPU power socket. Route behind the tray through Snap_Route_Grommet_Top."
@@ -1669,8 +1725,8 @@
       "suppliedWith": "psu",
       "connects": "PSU Snap_Modular_CPU_PCIe_k -> GPU Snap_Power_PCIe8",
       "plugs": [
-        { "node": "Plug_GPU_PCIe8", "end": "gpu", "matesWith": "gpu_power:PCIe_8pin", "placeAt": "Snap_Power_PCIe8" },
-        { "node": "Plug_PSU_8pin.001", "end": "psu", "matesWith": "psu_socket:EPS_PCIe_8pin", "placeAt": "Snap_Modular_CPU_PCIe_0..3" }
+        { "node": "Plug_GPU_PCIe8", "end": "gpu", "matesWith": "gpu_power:PCIe_8pin", "placeAtHint": "Snap_Power_PCIe8" },
+        { "node": "Plug_PSU_8pin.001", "end": "psu", "matesWith": "psu_socket:EPS_PCIe_8pin", "placeAtHint": "Snap_Modular_CPU_PCIe_0..3" }
       ],
       "segments": ["Seg_PCIe8"],
       "notes": ""
@@ -1690,8 +1746,8 @@
       "suppliedWith": "psu",
       "connects": "PSU Snap_Modular_12V2x6 -> GPU Snap_Power_12V2x6",
       "plugs": [
-        { "node": "Plug_GPU_12V2x6", "end": "gpu", "matesWith": "gpu_power:12V-2x6_16pin", "placeAt": "Snap_Power_12V2x6" },
-        { "node": "Plug_PSU_12V2x6", "end": "psu", "matesWith": "psu_socket:12V-2x6_16pin", "placeAt": "Snap_Modular_12V2x6" }
+        { "node": "Plug_GPU_12V2x6", "end": "gpu", "matesWith": "gpu_power:12V-2x6_16pin", "placeAtHint": "Snap_Power_12V2x6" },
+        { "node": "Plug_PSU_12V2x6", "end": "psu", "matesWith": "psu_socket:12V-2x6_16pin", "placeAtHint": "Snap_Modular_12V2x6" }
       ],
       "segments": ["Seg_12V2x6"],
       "notes": "Push in until the latch clicks; keep 35 mm straight before the first bend."
@@ -1711,11 +1767,11 @@
       "suppliedWith": "motherboard",
       "connects": "board Snap_SATA_x -> drive Snap_SATA_Data",
       "plugs": [
-        { "node": "Plug_Board_SATA", "end": "board", "matesWith": "sata", "placeAt": "Snap_SATA_x" },
-        { "node": "Plug_SATAData_HDD", "end": "hdd", "matesWith": "sata_data", "placeAt": "Snap_SATA_Data" },
-        { "node": "Plug_SATAData_HDD_RA", "end": "hdd", "matesWith": "sata_data", "placeAt": "Snap_SATA_Data" },
-        { "node": "Plug_SATAData_SSD", "end": "ssd", "matesWith": "sata_data", "placeAt": "Snap_SATA_Data" },
-        { "node": "Plug_SATAData_SSD_RA", "end": "ssd", "matesWith": "sata_data", "placeAt": "Snap_SATA_Data" }
+        { "node": "Plug_Board_SATA", "end": "board", "matesWith": "sata", "placeAtHint": "Snap_SATA_x" },
+        { "node": "Plug_SATAData_HDD", "end": "hdd", "matesWith": "sata_data", "placeAtHint": "Snap_SATA_Data" },
+        { "node": "Plug_SATAData_HDD_RA", "end": "hdd", "matesWith": "sata_data", "placeAtHint": "Snap_SATA_Data" },
+        { "node": "Plug_SATAData_SSD", "end": "ssd", "matesWith": "sata_data", "placeAtHint": "Snap_SATA_Data" },
+        { "node": "Plug_SATAData_SSD_RA", "end": "ssd", "matesWith": "sata_data", "placeAtHint": "Snap_SATA_Data" }
       ],
       "segments": ["Seg_SATAData"],
       "notes": ""
@@ -1735,11 +1791,11 @@
       "suppliedWith": "psu",
       "connects": "PSU Snap_Modular_Periph_k -> up to 4 drives (daisy chain, ~150 mm apart)",
       "plugs": [
-        { "node": "Plug_PSU_6pin", "end": "psu", "matesWith": "psu_socket:Peripheral_6pin", "placeAt": "Snap_Modular_Periph_0..2" },
-        { "node": "Plug_SATAPower_HDD", "end": "hdd", "matesWith": "sata_power", "placeAt": "Snap_SATA_Power" },
-        { "node": "Plug_SATAPower_HDD_RA", "end": "hdd", "matesWith": "sata_power", "placeAt": "Snap_SATA_Power" },
-        { "node": "Plug_SATAPower_SSD", "end": "ssd", "matesWith": "sata_power", "placeAt": "Snap_SATA_Power" },
-        { "node": "Plug_SATAPower_SSD_RA", "end": "ssd", "matesWith": "sata_power", "placeAt": "Snap_SATA_Power" }
+        { "node": "Plug_PSU_6pin", "end": "psu", "matesWith": "psu_socket:Peripheral_6pin", "placeAtHint": "Snap_Modular_Periph_0..2" },
+        { "node": "Plug_SATAPower_HDD", "end": "hdd", "matesWith": "sata_power", "placeAtHint": "Snap_SATA_Power" },
+        { "node": "Plug_SATAPower_HDD_RA", "end": "hdd", "matesWith": "sata_power", "placeAtHint": "Snap_SATA_Power" },
+        { "node": "Plug_SATAPower_SSD", "end": "ssd", "matesWith": "sata_power", "placeAtHint": "Snap_SATA_Power" },
+        { "node": "Plug_SATAPower_SSD_RA", "end": "ssd", "matesWith": "sata_power", "placeAtHint": "Snap_SATA_Power" }
       ],
       "segments": ["Seg_SATAPower"],
       "notes": "Daisy chain for up to 4 drives, connectors about 150 mm apart."
@@ -1759,8 +1815,8 @@
       "suppliedWith": "separate",
       "connects": "fan Snap_Fan_Connector -> board Snap_Fan_* (extension), 3 fans -> 1 header (splitter), CPU cooler Snap_Fan_Cable -> Snap_Fan_CPU (lead with Plug_Board_Fan4)",
       "plugs": [
-        { "node": "Plug_Board_Fan4", "end": "board", "matesWith": "fan_header", "placeAt": "Snap_Fan_CPU / Snap_Fan_Pump / Snap_Fan_Sys1 / Snap_Fan_Sys2" },
-        { "node": "Plug_Fan_Male", "end": "fan", "matesWith": "fan_connector", "placeAt": "Snap_Fan_Connector" }
+        { "node": "Plug_Board_Fan4", "end": "board", "matesWith": "fan_header", "placeAtHint": "Snap_Fan_CPU / Snap_Fan_Pump / Snap_Fan_Sys1 / Snap_Fan_Sys2" },
+        { "node": "Plug_Fan_Male", "end": "fan", "matesWith": "fan_connector", "placeAtHint": "Snap_Fan_Connector" }
       ],
       "segments": ["Seg_Fan4"],
       "notes": ""
@@ -1780,12 +1836,12 @@
       "suppliedWith": "case",
       "connects": "case Snap_FrontIO_Cables -> board headers",
       "plugs": [
-        { "node": "Plug_Board_Audio", "end": "board", "matesWith": "audio_header", "placeAt": "Snap_Header_Audio" },
-        { "node": "Plug_Board_USB3", "end": "board", "matesWith": "usb3_header", "placeAt": "Snap_Header_USB3" },
-        { "node": "Plug_Board_USBC", "end": "board", "matesWith": "usbc_header", "placeAt": "Snap_Header_USBC" },
-        { "node": "Plug_FP_HDD_LED", "end": "board", "matesWith": "front_panel_header", "placeAt": "Snap_Header_FrontPanel" },
-        { "node": "Plug_FP_PLED", "end": "board", "matesWith": "front_panel_header", "placeAt": "Snap_Header_FrontPanel" },
-        { "node": "Plug_FP_PWR_SW", "end": "board", "matesWith": "front_panel_header", "placeAt": "Snap_Header_FrontPanel" }
+        { "node": "Plug_Board_Audio", "end": "board", "matesWith": "audio_header", "placeAtHint": "Snap_Header_Audio" },
+        { "node": "Plug_Board_USB3", "end": "board", "matesWith": "usb3_header", "placeAtHint": "Snap_Header_USB3" },
+        { "node": "Plug_Board_USBC", "end": "board", "matesWith": "usbc_header", "placeAtHint": "Snap_Header_USBC" },
+        { "node": "Plug_FP_HDD_LED", "end": "board", "matesWith": "front_panel_header", "placeAtHint": "Snap_Header_FrontPanel" },
+        { "node": "Plug_FP_PLED", "end": "board", "matesWith": "front_panel_header", "placeAtHint": "Snap_Header_FrontPanel" },
+        { "node": "Plug_FP_PWR_SW", "end": "board", "matesWith": "front_panel_header", "placeAtHint": "Snap_Header_FrontPanel" }
       ],
       "segments": ["Seg_Audio", "Seg_Pair_HDD_LED", "Seg_Pair_PLED", "Seg_Pair_PWR_SW", "Seg_USB3", "Seg_USBC"],
       "notes": "Fixed to the case at Snap_FrontIO_Cables. No RESET lead: the case model has no reset button. Boards without a usbc_header cannot use the front USB-C port."

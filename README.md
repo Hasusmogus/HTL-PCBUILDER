@@ -37,7 +37,9 @@ einen vollständigen PC zusammen. Schulprojekt der 4BHIT.
 Assets/
 └── Models/
     ├── Blend/    Blender-Quelldateien (.blend), nach Komponententyp gruppiert
-    └── Gltbs/    Exportierte Einzelmodelle (.glb), eine Datei pro Bauteil
+    ├── Gltbs/    Exportierte Einzelmodelle (.glb), eine Datei pro Bauteil
+    └── JSON/     Bauteil-Katalog (parts.json): echte Produkte mit ihren Daten
+                  und der Zuordnung zum jeweiligen Modell
 Packages/         Unity-Paketliste (manifest.json, packages-lock.json)
 ProjectSettings/  Unity-Projekteinstellungen und Editor-Version
 ```
@@ -81,6 +83,10 @@ Vorhandene Bauteile:
    sie fehlen dem Modell die Daten der Snap-Punkte bzw. Fasen und Wandstärken.
 3. `.blend`, `.glb` **und** die von Unity erzeugten `.meta`-Dateien
    committen. Ohne die `.meta`-Dateien gehen Verweise auf das Modell verloren.
+4. Für das Bauteil einen Eintrag in `Assets/Models/JSON/parts.json` anlegen:
+   `model` ist der Name, den das Modell in Unity bekommt (Dateiname ohne
+   `.glb`), `modelFile` der Pfad relativ zu `Assets/Models`. Snap-Namen exakt
+   so übernehmen, wie sie im Modell heißen.
 
 ## Lizenz
 
