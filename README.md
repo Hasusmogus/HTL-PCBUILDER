@@ -37,15 +37,16 @@ einen vollständigen PC zusammen. Schulprojekt der 4BHIT.
 Assets/
 └── Models/
     ├── Blend/    Blender-Quelldateien (.blend), nach Komponententyp gruppiert
-    └── Gltbs/    Exportierte Einzelmodelle (.glb), eine Datei pro Bauteil
+    ├── Gltbs/    Exportierte Einzelmodelle (.glb), eine Datei pro Bauteil
+    └── JSON/     Bauteil-Katalog (parts.json): echte Produkte mit ihren Daten
+                  und der Zuordnung zum jeweiligen Modell
 Packages/         Unity-Paketliste (manifest.json, packages-lock.json)
 ProjectSettings/  Unity-Projekteinstellungen und Editor-Version
 ```
 
 ## Modelle
 
-Die Komponenten liegen in zwei Formaten vor (für das Netzteil gibt es bisher
-nur die `.blend`-Datei):
+Die Komponenten liegen in zwei Formaten vor:
 
 - **`.blend`** in `Assets/Models/Blend/`: Quelldatei zum Bearbeiten in
   Blender. Eine Datei kann mehrere Varianten enthalten (z. B. `GPUs.blend`).
@@ -68,7 +69,7 @@ Vorhandene Bauteile:
 | Speicher | M.2-SSD 2280, 2,5"-SATA-SSD, 3,5"-SATA-HDD |
 | Netzwerkkarte | X540-T2-Klasse |
 | Lüfter | 120 mm, 140 mm |
-| Netzteil | ATX-Netzteil (`PSU.blend`) |
+| Netzteil | ATX-Netzteil, vollmodular (`PSU`) |
 | Kabel | ATX 24-Pin, EPS 8-Pin, PCIe 8-Pin, 12V-2x6, SATA Daten/Strom, Lüfter, Front-Panel |
 
 ### Neues Modell hinzufügen
@@ -77,8 +78,15 @@ Vorhandene Bauteile:
    oder bearbeiten.
 2. Als glTF-Binary (`.glb`) nach `Assets/Models/Gltbs/` exportieren.
    Dateiname nach dem Schema `Kategorie_Variante.glb`, z. B. `CPU_AM5.glb`.
+   Im Export-Dialog **Include → Custom Properties** und
+   **Mesh → Apply Modifiers** aktivieren (beide sind standardmäßig aus). Ohne
+   sie fehlen dem Modell die Daten der Snap-Punkte bzw. Fasen und Wandstärken.
 3. `.blend`, `.glb` **und** die von Unity erzeugten `.meta`-Dateien
    committen. Ohne die `.meta`-Dateien gehen Verweise auf das Modell verloren.
+4. Für das Bauteil einen Eintrag in `Assets/Models/JSON/parts.json` anlegen:
+   `model` ist der Name, den das Modell in Unity bekommt (Dateiname ohne
+   `.glb`), `modelFile` der Pfad relativ zu `Assets/Models`. Snap-Namen exakt
+   so übernehmen, wie sie im Modell heißen.
 
 ## Lizenz
 
