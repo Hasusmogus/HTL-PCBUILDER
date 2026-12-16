@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Style src="../StartMenu/StartMenu.uss" />
+    <ui:Style src="PauseMenu.uss" />
+    <ui:VisualElement name="pause-overlay" class="pause-overlay" style="display: none;">
+        <ui:Label text="Pause" name="title" class="title" />
+
+        <ui:VisualElement name="pause-panel" class="panel">
+            <ui:Button text="Fortsetzen" name="resume-button" class="menu-button" />
+            <ui:Button text="Speichern / Laden" name="save-load-button" class="menu-button menu-button--unavailable" />
+            <ui:Button text="Hauptmenü" name="main-menu-button" class="menu-button" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="message-panel" class="panel" style="display: none;">
+            <ui:Label text="Noch nicht verfügbar" class="subtitle" />
+            <ui:Label text="Speichern und Laden ist noch nicht verfügbar." class="message" />
+            <ui:Button text="OK" name="message-ok-button" class="menu-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
