@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "PC Bau Simulator.slnx"
+    "dotnet.defaultSolution": "HTL-PCBUILDER.slnx"
 }

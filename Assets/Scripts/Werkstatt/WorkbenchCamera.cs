@@ -1,3 +1,4 @@
+using PCBuilder.Core;
 using UnityEngine;
 
 namespace PCBuilder.Werkstatt
@@ -107,6 +108,14 @@ namespace PCBuilder.Werkstatt
 
         private void LateUpdate()
         {
+            // Die Kamera läuft mit unskalierter Zeit und muss die Pause deshalb selbst beachten.
+            if (GamePause.IsPaused)
+            {
+                // Mausposition weiter verfolgen, damit die Ansicht nach der Pause nicht springt.
+                lastMousePosition = Input.mousePosition;
+                return;
+            }
+
             HandleInput();
 
             float t = 1f - Mathf.Exp(-sharpness * Time.unscaledDeltaTime);
