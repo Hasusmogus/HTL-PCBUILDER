@@ -19,6 +19,9 @@ MonoBehaviour:
   - modelFile: Gltbs/PCCase_mATX.glb
     modell: {fileID: -4076641498932664717, guid: b604948729166be6fad0a710f1c3b78f, type: 3}
     ausrichtung: {x: 0, y: 90, z: 90}
+  - modelFile: Gltbs/PCCase_Slim.glb
+    modell: {fileID: 8169644178675993313, guid: f23fb9917d8071aeb8381ed0b45f6c94, type: 3}
+    ausrichtung: {x: 0, y: 90, z: 90}
   - modelFile: Gltbs/MB_AM4_ATX01.glb
     modell: {fileID: 5509340559948515368, guid: a86845a0874996420b8ffb48ea3a795b, type: 3}
     ausrichtung: {x: 0, y: 90, z: 90}

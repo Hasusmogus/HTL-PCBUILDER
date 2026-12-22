@@ -1552,6 +1552,7 @@
       "maxPsuLengthMm": 200,
       "psuFormFactor": "ATX",
       "expansionSlots": 7,
+      "expansionSlotProfile": "full_height",
       "motherboardSnap": "Snap_Motherboard",
       "psuSnap": "Snap_PSU",
       "pcieSnaps": [
@@ -1613,6 +1614,7 @@
       "maxPsuLengthMm": 170,
       "psuFormFactor": "ATX",
       "expansionSlots": 4,
+      "expansionSlotProfile": "full_height",
       "motherboardSnap": "Snap_Motherboard",
       "psuSnap": "Snap_PSU",
       "pcieSnaps": [
@@ -1641,6 +1643,55 @@
       "resetButton": false,
       "launchYear": 0,
       "notes": "Mounts, drive bays and front I/O describe the 3D model (generic mini tower, no fans pre-installed, no reset button). GPU, CPU cooler and PSU clearances match the real MATREXX 30, which otherwise differs: 193 x 378 x 406 mm, one 5.25\" and three 3.5\" bays, one 120 mm rear fan included, front I/O with USB 3.0 and USB 2.0 but no USB-C."
+    },
+    {
+      "id": "case-silverstone-milo-ml03",
+      "category": "case",
+      "manufacturer": "SilverStone",
+      "name": "Milo ML03",
+      "model": "PCCase_Slim",
+      "modelFile": "Gltbs/PCCase_Slim.glb",
+      "partNumber": "SST-ML03B",
+      "formFactor": "slim_desktop",
+      "motherboardSupport": ["mATX", "ITX"],
+      "widthMm": 440.0,
+      "heightMm": 105.0,
+      "depthMm": 353.4,
+      "maxGpuLengthMm": 168,
+      "maxCpuCoolerHeightMm": 70,
+      "maxPsuLengthMm": 140,
+      "psuFormFactor": "ATX",
+      "expansionSlots": 4,
+      "expansionSlotProfile": "low_profile",
+      "motherboardSnap": "Snap_Motherboard",
+      "psuSnap": "Snap_PSU",
+      "pcieSnaps": [
+        "Snap_PCIe_0",
+        "Snap_PCIe_1",
+        "Snap_PCIe_2",
+        "Snap_PCIe_3"
+      ],
+      "driveBays": [
+        { "snap": "Snap_Drive25_0", "size": "2.5in", "snapType": "drive_25" },
+        { "snap": "Snap_Drive35_0", "size": "3.5in", "snapType": "drive_35" },
+        { "snap": "Snap_Drive35_1", "size": "3.5in", "snapType": "drive_35" }
+      ],
+      "fanMounts": [
+        { "snap": "Snap_Fan_Side_0", "sizeMm": 80, "position": "side", "airflow": "exhaust", "layout": "4x80" },
+        { "snap": "Snap_Fan_Side_1", "sizeMm": 80, "position": "side", "airflow": "exhaust", "layout": "4x80" },
+        { "snap": "Snap_Fan_Side_2", "sizeMm": 80, "position": "side", "airflow": "exhaust", "layout": "4x80" },
+        { "snap": "Snap_Fan_Side_3", "sizeMm": 80, "position": "side", "airflow": "exhaust", "layout": "4x80" }
+      ],
+      "radiatorMounts": [],
+      "includedFans": 0,
+      "sidePanel": "tempered_glass",
+      "psuShroud": false,
+      "frontIoSnap": "Snap_FrontIO_Cables",
+      "frontIoCables": ["usb3_header", "audio_header", "front_panel_header"],
+      "frontPanelLeads": ["PWR_SW", "PLED", "HDD_LED"],
+      "resetButton": false,
+      "launchYear": 0,
+      "notes": "Desktop case: width, height and depth are given as it stands on a desk, but the model stands upright like the other cases (lid = -X, right side = +Z). The slots only take low-profile cards with the short bracket. Clearances match the real ML03: 70 mm CPU cooler height, standard low-profile cards up to 168 mm (6.6\"), 140 mm PSU depth with an optical drive fitted (339 mm for both together; a 160 mm PSU fits the model because there is no optical drive). The real case is 440 x 105 x 340 mm without the slot ledge and has a solid aluminium lid, one external 5.25\" bay and different drive mounts; the model has a tinted glass lid so the inside stays visible, and two 3.5\" and one 2.5\" mounts. The fan mounts take 80 mm fans."
     }
   ],
   "powerSupplies": [

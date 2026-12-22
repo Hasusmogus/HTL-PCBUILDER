@@ -59,7 +59,7 @@ Vorhandene Bauteile:
 
 | Kategorie | Modelle |
 | --- | --- |
-| Gehäuse | Midi-Tower (`PCCase_Mid`), Mini-Tower für mATX/ITX (`PCCase_mATX`) |
+| Gehäuse | Midi-Tower (`PCCase_Mid`), Mini-Tower für mATX/ITX (`PCCase_mATX`), Slim-Desktop mit Low-Profile-Slots (`PCCase_Slim`) |
 | Mainboards (ATX) | AM4, AM5, LGA1700, LGA1851 |
 | Mainboards (mATX) | AM4 (`MB_AM4_mATX01`) |
 | CPUs | AM4, AM5, LGA1700, LGA1851 |
@@ -100,8 +100,12 @@ Auf dem Tisch steht immer genau ein Gehäuse. Ein Klick auf ein anderes tauscht 
 aus, solange noch nichts eingebaut ist. Das neue Gehäuse kommt wie jedes andere
 Teil über `TeilBereitgestellt` an, das alte wird aus der Szene gelöscht.
 
-Low-Profile-Karten haben im Modell zwei Slotblenden. Auf dem Tisch ist nur die in
-voller Höhe (`…_Bracket_FullHeight`) sichtbar, die andere ist deaktiviert.
+Low-Profile-Karten haben im Modell zwei Slotblenden, sichtbar ist nur die zum
+Gehäuse passende: im Slim-Gehäuse die kurze (`…_Bracket_LowProfile`), sonst die in
+voller Höhe (`…_Bracket_FullHeight`). Der `Renderer` der anderen ist abgeschaltet.
+Die Karte wird entsprechend an `Snap_Bracket_Screw_LP` bzw. `Snap_Bracket_Screw`
+verschraubt. Im Slim-Gehäuse liegt das Netzteil auf der Seite; die Drehung steht als
+`psu_euler_deg` am `Snap_PSU` im Modell.
 
 Für das Bausystem trägt jedes Teil auf dem Tisch die Komponente `BauTeil`:
 
