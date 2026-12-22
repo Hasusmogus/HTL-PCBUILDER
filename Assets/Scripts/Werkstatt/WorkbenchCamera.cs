@@ -58,6 +58,13 @@ namespace PCBuilder.Werkstatt
         private Vector2 pan;
 
         private Vector3 lastMousePosition;
+        private bool dragging;
+
+        /// <summary>True, solange die Tastatur woanders gebraucht wird (z. B. im Suchfeld).</summary>
+        public bool KeyboardBlocked { get; set; }
+
+        /// <summary>True, solange die Maus über einem Menü ist. Ein laufendes Ziehen wird nicht unterbrochen.</summary>
+        public bool MouseBlocked { get; set; }
 
         private void Awake()
         {
@@ -117,14 +124,17 @@ namespace PCBuilder.Werkstatt
             Vector3 mouseDelta = mouse - lastMousePosition;
             lastMousePosition = mouse;
 
-            if (Input.GetKeyDown(resetKey))
+            if (!KeyboardBlocked && Input.GetKeyDown(resetKey))
             {
                 ResetView();
                 return;
             }
 
+            if (Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2))
+                dragging = !MouseBlocked;
+
             // Drehen / neigen
-            if (Input.GetMouseButton(1) && !Input.GetMouseButtonDown(1))
+            if (dragging && Input.GetMouseButton(1) && !Input.GetMouseButtonDown(1))
             {
                 targetYaw += mouseDelta.x * rotateSpeed;
                 targetPitch -= mouseDelta.y * rotateSpeed;
@@ -132,11 +142,11 @@ namespace PCBuilder.Werkstatt
 
             // Zoomen
             float scroll = Input.mouseScrollDelta.y;
-            if (Mathf.Abs(scroll) > 0.01f)
+            if (!MouseBlocked && Mathf.Abs(scroll) > 0.01f)
                 targetDistance *= Mathf.Pow(1f - zoomStep, scroll);
 
             // Verschieben mit der Maus: der Punkt unter dem Cursor bleibt ungefähr unter dem Cursor.
-            if (Input.GetMouseButton(2) && !Input.GetMouseButtonDown(2) && cam != null)
+            if (dragging && Input.GetMouseButton(2) && !Input.GetMouseButtonDown(2) && cam != null)
             {
                 float metersPerPixel = 2f * distance * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Screen.height;
                 targetPan -= ScreenToPlane(new Vector2(mouseDelta.x, mouseDelta.y)) * metersPerPixel;
@@ -144,10 +154,13 @@ namespace PCBuilder.Werkstatt
 
             // Verschieben mit der Tastatur
             Vector2 keys = Vector2.zero;
-            if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) keys.y += 1f;
-            if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) keys.y -= 1f;
-            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) keys.x += 1f;
-            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) keys.x -= 1f;
+            if (!KeyboardBlocked)
+            {
+                if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) keys.y += 1f;
+                if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) keys.y -= 1f;
+                if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) keys.x += 1f;
+                if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) keys.x -= 1f;
+            }
             if (keys != Vector2.zero)
                 targetPan += ScreenToPlane(keys.normalized) * (keyboardPanSpeed * distance * Time.unscaledDeltaTime);
 

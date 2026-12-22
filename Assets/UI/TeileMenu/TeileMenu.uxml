@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Style src="TeileMenu.uss" />
+    <ui:Button text="Bauteile (T)" name="teile-oeffnen" focusable="false" class="teile-knopf teile-oeffnen" />
+
+    <ui:VisualElement name="teile-menu" class="teile-menu" style="display: none;">
+        <ui:ScrollView name="teile-kategorien" class="teile-kategorien" />
+
+        <ui:VisualElement class="teile-bereich">
+            <ui:VisualElement class="teile-kopf">
+                <ui:Label name="teile-titel" class="teile-titel" />
+                <ui:Button text="Schließen" name="teile-schliessen" focusable="false" class="teile-knopf" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="teile-suchzeile">
+                <ui:TextField name="teile-suche" placeholder-text="Nach Namen suchen ..." class="teile-suche" />
+                <ui:Button text="Leeren" name="teile-suche-leeren" focusable="false" class="teile-knopf" />
+            </ui:VisualElement>
+
+            <ui:ScrollView name="teile-liste" class="teile-liste" />
+            <ui:Label name="teile-meldung" class="teile-meldung" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
