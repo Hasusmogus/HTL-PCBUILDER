@@ -63,14 +63,14 @@ Vorhandene Bauteile:
 | Mainboards (ATX) | AM4, AM5, LGA1700, LGA1851 |
 | Mainboards (mATX) | AM4 (`MB_AM4_mATX01`) |
 | CPUs | AM4, AM5, LGA1700, LGA1851 |
-| CPU-Kühler | Tower-Kühler 120 mm, Halterungen für AM4, AM5 und Intel |
+| CPU-Kühler | Tower-Kühler 120 mm (`CPUCooler_Tower120`), Low-Profile-Kühler 92 mm (`CPUCooler_LowProfile92`), Halterungen für AM4, AM5 und Intel |
 | Wärmeleitpaste | Spritze, Punkt, verteilt |
 | Arbeitsspeicher | DDR4, DDR5 |
 | Grafikkarten | GT 1030-, RTX 3060 Ti-, RTX 5090- und Arc B580-Klasse |
 | Speicher | M.2-SSD 2280 und 2230, 2,5"-SATA-SSD, 3,5"-SATA-HDD |
 | Netzwerkkarte | X540-T2-Klasse |
 | Lüfter | 120 mm, 140 mm |
-| Netzteil | ATX-Netzteil, vollmodular (`PSU`) |
+| Netzteil | ATX-Netzteil, vollmodular: 160 mm tief (`PSU`) und 140 mm tief (`PSU_ATX140`) |
 | Kabel | ATX 24-Pin, EPS 8-Pin, PCIe 8-Pin, 12V-2x6, SATA Daten/Strom, Lüfter, Front-Panel |
 
 ### Neues Modell hinzufügen

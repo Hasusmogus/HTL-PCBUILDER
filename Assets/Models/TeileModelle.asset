@@ -52,6 +52,9 @@ MonoBehaviour:
   - modelFile: Gltbs/CPUCooler_Tower120.glb
     modell: {fileID: 7034773265425961730, guid: e5c9d520ff96cd85f93999aee95a6c37, type: 3}
     ausrichtung: {x: -90, y: 0, z: 0}
+  - modelFile: Gltbs/CPUCooler_LowProfile92.glb
+    modell: {fileID: -1848588314354339282, guid: 9ea822245e07ea1f2aa8c8c390921559, type: 3}
+    ausrichtung: {x: 0, y: 0, z: 90}
   - modelFile: Gltbs/ThermalPaste_Syringe.glb
     modell: {fileID: -6715020667029779584, guid: 8aae992c70882f232a3e6181d940840f, type: 3}
     ausrichtung: {x: 0, y: 0, z: 0}
@@ -90,6 +93,9 @@ MonoBehaviour:
     ausrichtung: {x: 180, y: 0, z: 0}
   - modelFile: Gltbs/PSU.glb
     modell: {fileID: 9002127586018757861, guid: f25ca237b97d1e44ea5670a2943d0f38, type: 3}
+    ausrichtung: {x: 180, y: 0, z: 0}
+  - modelFile: Gltbs/PSU_ATX140.glb
+    modell: {fileID: 8098674371045713453, guid: 88c8273cb55e9d1489ea8591b15dd550, type: 3}
     ausrichtung: {x: 180, y: 0, z: 0}
   - modelFile: Gltbs/Fan_120.glb
     modell: {fileID: -3812909309269986984, guid: a3e9725e48375f946bffe12874d7f70d, type: 3}

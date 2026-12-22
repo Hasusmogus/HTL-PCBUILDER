@@ -43,7 +43,7 @@ namespace PCBuilder.Teile
                                                LowProfileSlots ? "Low-Profile-Slots" : "", $"GPU bis {maxGpuLengthMm} mm", $"Kühler bis {maxCpuCoolerHeightMm} mm");
                     case "motherboard": return Zeile($"Sockel {socket}", chipset, memoryType, formFactor);
                     case "cpu": return Zeile($"Sockel {socket}", $"{cores} Kerne / {threads} Threads", $"{tdpW} W");
-                    case "cpu_cooler": return Zeile($"{Zahl(heightMm)} mm hoch", $"bis {tdpRatingW} W");
+                    case "cpu_cooler": return Zeile($"{Zahl(heightMm)} mm hoch", tdpRatingW > 0 ? $"bis {tdpRatingW} W" : "");
                     case "thermal_paste": return Zeile($"{Zahl(contentsG)} g", $"{Zahl(thermalConductivityWmK)} W/mK");
                     case "ram": return Zeile($"{totalCapacityGb} GB", $"{memoryType}-{speedMhz}", $"CL{casLatency}", $"{Stueckzahl} Riegel");
                     case "gpu": return Zeile($"{vramGb} GB {vramType}", $"{Zahl(lengthMm)} mm lang", $"{tdpW} W");
