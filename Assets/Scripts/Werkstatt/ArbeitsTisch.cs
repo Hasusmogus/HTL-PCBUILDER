@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PCBuilder.Fehler;
 using PCBuilder.Teile;
 using UnityEngine;
 
@@ -63,13 +64,6 @@ namespace PCBuilder.Werkstatt
         /// <returns>False, wenn das nicht möglich ist. <paramref name="meldung"/> nennt dann den Grund.</returns>
         public bool LegeAufTisch(Teil teil, out string meldung)
         {
-            // Gebaut wird immer in genau einem Gehäuse.
-            if (teil.category == "case" && teile.Any(t => t != null && t.Kategorie == teil.category))
-            {
-                meldung = "Es steht bereits ein Gehäuse auf dem Tisch.";
-                return false;
-            }
-
             var eintrag = modelle != null ? modelle.Finde(teil.modelFile) : null;
             if (eintrag == null || eintrag.modell == null)
             {
@@ -78,6 +72,11 @@ namespace PCBuilder.Werkstatt
                 meldung = $"Für {teil.AnzeigeName} gibt es noch kein Modell.";
                 return false;
             }
+
+            // Gebaut wird immer in genau einem Gehäuse: ein anderes ersetzt das bisherige.
+            var gehaeuse = teil.category == "case" ? teile.Find(t => t != null && t.Kategorie == teil.category) : null;
+            if (gehaeuse != null)
+                return WechsleGehaeuse(gehaeuse, teil, eintrag, out meldung);
 
             var neu = new List<BauTeil>();
             for (int i = 0; i < teil.Stueckzahl; i++)
@@ -97,6 +96,79 @@ namespace PCBuilder.Werkstatt
             naechsterSatz++;
             foreach (var t in neu) TeilBereitgestellt?.Invoke(t);
             meldung = $"{teil.AnzeigeName} liegt auf dem Tisch.";
+            return true;
+        }
+
+        /// <summary>
+        /// Stellt das neue Gehäuse an die Stelle des alten. Teile, die dabei im Weg liegen, rücken auf
+        /// einen freien Platz.
+        /// </summary>
+        private bool WechsleGehaeuse(BauTeil alt, Teil teil, TeileModelle.Eintrag eintrag, out string meldung)
+        {
+            if (alt.TeilId == teil.id)
+            {
+                meldung = $"{teil.AnzeigeName} steht schon auf dem Tisch.";
+                return false;
+            }
+            if (IstBestueckt(alt))
+            {
+                meldung = "Im Gehäuse sind schon Teile eingebaut. Baue sie zuerst aus.";
+                return false;
+            }
+
+            Bounds platzAlt = Grenzen(alt.gameObject);
+            var go = Instantiate(eintrag.modell, alt.transform.parent);
+            go.name = alt.name;
+            go.transform.SetPositionAndRotation(Vector3.zero, alt.transform.rotation);
+            Bounds grenzen = Grenzen(go);
+            go.transform.position = new Vector3(platzAlt.center.x - grenzen.center.x, platzAlt.min.y - grenzen.min.y,
+                                                platzAlt.center.z - grenzen.center.z);
+            alt.gameObject.SetActive(false);
+
+            if (!RaeumePlatz(go))
+            {
+                go.SetActive(false);
+                Destroy(go);
+                alt.gameObject.SetActive(true);
+                meldung = "Für dieses Gehäuse ist zu wenig Platz. Nimm zuerst ein Teil weg.";
+                return false;
+            }
+
+            var neu = go.AddComponent<BauTeil>();
+            neu.Einrichten(teil.id, teil.category, naechsterSatz++, istFest: true);
+            if (FehlerFeedback.Instance != null)
+            {
+                FehlerFeedback.Instance.MeldeAusbau(alt.gameObject);
+                FehlerFeedback.Instance.Bauzustand.Setze(Zustand.AbstandshalterMontiert, false);
+            }
+            Vernichte(alt);
+            teile.Add(neu);
+            TeilBereitgestellt?.Invoke(neu);
+            meldung = $"{teil.AnzeigeName} steht jetzt auf dem Tisch.";
+            return true;
+        }
+
+        private static bool IstBestueckt(BauTeil gehaeuse) =>
+            gehaeuse.GetComponentsInChildren<BauTeil>().Any(t => t != gehaeuse && t.Eingebaut)
+            || (FehlerFeedback.Instance != null && FehlerFeedback.Instance.Bauzustand.An(gehaeuse.TeilId).Any());
+
+        /// <summary>Legt alle Teile um, die das Gehäuse berühren würden. Ohne genug Platz bleibt alles, wie es war.</summary>
+        private bool RaeumePlatz(GameObject gehaeuse)
+        {
+            Rect grundriss = Grundriss(Grenzen(gehaeuse));
+            var imWeg = TeileAufTisch.Where(t => t.gameObject.activeInHierarchy && t.Kategorie != "case"
+                                                 && Grundriss(Grenzen(t.gameObject), 0f).Overlaps(grundriss)).ToList();
+            var vorher = imWeg.Select(t => t.transform.position).ToList();
+            for (int i = 0; i < imWeg.Count; i++)
+            {
+                Bounds b = Grenzen(imWeg[i].gameObject);
+                if (!FindePlatz(imWeg[i].gameObject, b, out Vector3 platz))
+                {
+                    for (int k = 0; k < i; k++) imWeg[k].transform.position = vorher[k];
+                    return false;
+                }
+                imWeg[i].transform.position += platz - new Vector3(b.center.x, b.min.y, b.center.z);
+            }
             return true;
         }
 
@@ -201,11 +273,16 @@ namespace PCBuilder.Werkstatt
             {
                 Bounds b = r.bounds;
                 if (b.max.y < unten || b.min.y > oben || r.transform.IsChildOf(ignorieren.transform)) continue;
-                var grundriss = new Rect(b.min.x - abstand, b.min.z - abstand, b.size.x + 2f * abstand, b.size.z + 2f * abstand);
+                var grundriss = Grundriss(b);
                 if (grundriss.Overlaps(flaeche.Rechteck)) ergebnis.Add(grundriss);
             }
             return ergebnis;
         }
+
+        private Rect Grundriss(Bounds b) => Grundriss(b, abstand);
+
+        private static Rect Grundriss(Bounds b, float rand) =>
+            new Rect(b.min.x - rand, b.min.z - rand, b.size.x + 2f * rand, b.size.z + 2f * rand);
 
         private static Bounds Grenzen(GameObject go)
         {

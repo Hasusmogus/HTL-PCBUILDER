@@ -260,14 +260,15 @@ namespace PCBuilder.Fehler
         private void Hervorheben(Befund befund, Color farbe, float dauer, bool teilHervorheben = true)
         {
             var v = befund.versuch;
+            var teilObjekt = befund.ursacheObjekt != null ? befund.ursacheObjekt : v.teilObjekt;
             var ziele = new List<Transform>();
             if (teilHervorheben)
-                ziele.AddRange(FehlerHervorhebung.FindeKnoten(v.teilObjekt, befund.knotenAmTeil));
+                ziele.AddRange(FehlerHervorhebung.FindeKnoten(teilObjekt, befund.knotenAmTeil));
             ziele.AddRange(FehlerHervorhebung.FindeKnoten(v.zielObjekt, befund.knotenAmZiel));
 
             // Nichts Genaueres gefunden: das ganze Teil hervorheben.
-            if (ziele.Count == 0 && teilHervorheben && v.teilObjekt != null)
-                ziele.Add(v.teilObjekt.transform);
+            if (ziele.Count == 0 && teilHervorheben && teilObjekt != null)
+                ziele.Add(teilObjekt.transform);
 
             if (ziele.Count > 0)
                 aktiveHervorhebungen.Add(FehlerHervorhebung.Erzeugen(ziele, farbe, hervorhebungMaterial, dauer));

@@ -18,8 +18,9 @@ namespace PCBuilder.Teile
         // Technische Daten für die Kurzbeschreibung
         public string socket, chipset, memoryType, formFactor, vramType, interfaceName, efficiency, standard;
         public int cores, threads, tdpW, tdpRatingW, speedMhz, casLatency, moduleCount, totalCapacityGb;
-        public int vramGb, capacityGb, wattage, sizeMm, rpmMax, ports, maxGpuLengthMm;
+        public int vramGb, capacityGb, wattage, sizeMm, rpmMax, ports, maxGpuLengthMm, maxCpuCoolerHeightMm;
         public float heightMm, lengthMm, contentsG, thermalConductivityWmK;
+        public List<string> motherboardSupport;
 
         /// <summary>Hersteller und Name, so wie sie dem Spieler angezeigt und durchsucht werden.</summary>
         public string AnzeigeName => string.IsNullOrEmpty(manufacturer) ? name : $"{manufacturer} {name}";
@@ -34,7 +35,8 @@ namespace PCBuilder.Teile
             {
                 switch (category)
                 {
-                    case "case": return Zeile(formFactor == "mid_tower" ? "Midi-Tower" : formFactor, $"GPU bis {maxGpuLengthMm} mm");
+                    case "case": return Zeile(Bauform(formFactor), string.Join("/", motherboardSupport ?? new List<string>()),
+                                               $"GPU bis {maxGpuLengthMm} mm", $"Kühler bis {maxCpuCoolerHeightMm} mm");
                     case "motherboard": return Zeile($"Sockel {socket}", chipset, memoryType, formFactor);
                     case "cpu": return Zeile($"Sockel {socket}", $"{cores} Kerne / {threads} Threads", $"{tdpW} W");
                     case "cpu_cooler": return Zeile($"{Zahl(heightMm)} mm hoch", $"bis {tdpRatingW} W");
@@ -56,6 +58,16 @@ namespace PCBuilder.Teile
             string.Join(" · ", werte.Where(w => !string.IsNullOrEmpty(w)).Select(w => w.Replace(' ', '\u00A0')));
 
         private static string Zahl(float wert) => wert.ToString("0.#", CultureInfo.GetCultureInfo("de-AT"));
+
+        private static string Bauform(string formFactor)
+        {
+            switch (formFactor)
+            {
+                case "mid_tower": return "Midi-Tower";
+                case "mini_tower": return "Mini-Tower";
+                default: return formFactor;
+            }
+        }
 
         private static string Kapazitaet(int gb) => gb >= 1000 ? $"{Zahl(gb / 1000f)} TB" : $"{gb} GB";
     }
