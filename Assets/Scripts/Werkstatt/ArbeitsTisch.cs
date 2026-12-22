@@ -37,6 +37,10 @@ namespace PCBuilder.Werkstatt
         private const float HindernisHoehe = 0.5f;      // So weit über der Fläche zählen Objekte als Hindernis
         private const float HindernisToleranz = 0.003f; // Matte und Tischplatte selbst sind kein Hindernis
 
+        // Namensendungen der Slotblenden in den Kartenmodellen
+        private const string BlendeVoll = "_Bracket_FullHeight";
+        private const string BlendeLowProfile = "_Bracket_LowProfile";
+
         private readonly List<BauTeil> teile = new List<BauTeil>();
         private int naechsterSatz = 1;
 
@@ -199,6 +203,7 @@ namespace PCBuilder.Werkstatt
         {
             var go = Instantiate(eintrag.modell, transform);
             go.name = eintrag.modell.name;
+            WaehleSlotblende(go);
             go.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
             Bounds lokal = Grenzen(go);
 
@@ -222,6 +227,18 @@ namespace PCBuilder.Werkstatt
             go.SetActive(false);
             Destroy(go);
             return null;
+        }
+
+        /// <summary>
+        /// Low-Profile-Karten bringen beide Slotblenden im Modell mit. Montiert ist immer nur eine:
+        /// die volle Höhe, weil alle Gehäuse Slots in voller Höhe haben.
+        /// </summary>
+        private static void WaehleSlotblende(GameObject karte)
+        {
+            var knoten = karte.GetComponentsInChildren<Transform>();
+            if (!knoten.Any(k => k.name.EndsWith(BlendeVoll))) return;
+            foreach (var k in knoten.Where(k => k.name.EndsWith(BlendeLowProfile)))
+                k.gameObject.SetActive(false);
         }
 
         /// <summary>

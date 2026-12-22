@@ -100,6 +100,9 @@ Auf dem Tisch steht immer genau ein Gehäuse. Ein Klick auf ein anderes tauscht 
 aus, solange noch nichts eingebaut ist. Das neue Gehäuse kommt wie jedes andere
 Teil über `TeilBereitgestellt` an, das alte wird aus der Szene gelöscht.
 
+Low-Profile-Karten haben im Modell zwei Slotblenden. Auf dem Tisch ist nur die in
+voller Höhe (`…_Bracket_FullHeight`) sichtbar, die andere ist deaktiviert.
+
 Für das Bausystem trägt jedes Teil auf dem Tisch die Komponente `BauTeil`:
 
 ```csharp
