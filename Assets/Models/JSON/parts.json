@@ -3,7 +3,7 @@
   "info": {
     "title": "HTL-PCBUILDER part catalogue",
     "modelRoot": "Assets/Models",
-    "updated": "2026-12-02",
+    "updated": "2026-12-22",
     "notes": [
       "modelFile is relative to modelRoot. model is the name of the GameObject Unity (glTFast) creates for that file, which is the file name without extension; the snap nodes are its children.",
       "Every 'snap' / '...Snap' value is the exact node name inside the part's model, including Blender's '.001' style suffixes. The same snap can be named differently on different parts (Snap_SATA_Data on the SSD, Snap_SATA_Data.001 on the HDD), so always take the name from the part's own entry.",
@@ -611,6 +611,70 @@
       "notes": "Slots, ports and headers describe the 3D model (generic B550 ATX board). The real MAG B550 TOMAHAWK differs: 6 SATA ports, 2 PCIe x1 slots and a front USB-C (5 Gb/s) header."
     },
     {
+      "id": "mb-msi-mag-b550m-mortar",
+      "category": "motherboard",
+      "manufacturer": "MSI",
+      "name": "MAG B550M MORTAR",
+      "model": "MB_AM4_mATX01",
+      "modelFile": "Gltbs/MB_AM4_mATX01.glb",
+      "socket": "AM4",
+      "chipset": "B550",
+      "formFactor": "mATX",
+      "supportedCpuSeries": ["Ryzen 3000", "Ryzen 4000G", "Ryzen 5000", "Ryzen 5000G"],
+      "memoryType": "DDR4",
+      "memorySlots": 4,
+      "maxMemoryGb": 128,
+      "maxMemorySpeedMhz": 4400,
+      "ramSlots": [
+        { "snap": "Snap_RAM_A1", "label": "A1", "channel": "A", "installOrder": 3 },
+        { "snap": "Snap_RAM_A2", "label": "A2", "channel": "A", "installOrder": 1 },
+        { "snap": "Snap_RAM_B1", "label": "B1", "channel": "B", "installOrder": 4 },
+        { "snap": "Snap_RAM_B2", "label": "B2", "channel": "B", "installOrder": 2 }
+      ],
+      "cpuSnap": "Snap_CPU",
+      "cpuCoolerSnap": "Snap_CPU_Cooler",
+      "coolerHoleSpacingMm": "54x90",
+      "coolerMountKit": "CPUCooler_Mount_AM4",
+      "m2Slots": [
+        { "snap": "Snap_M2_0", "interfaceName": "PCIe 4.0 x4 NVMe", "pcieGen": "4.0", "pcieLanes": 4, "sata": false, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true },
+        { "snap": "Snap_M2_1", "interfaceName": "PCIe 3.0 x4 NVMe / SATA", "pcieGen": "3.0", "pcieLanes": 4, "sata": true, "key": "M", "sizes": ["2242", "2260", "2280"], "heatsink": true }
+      ],
+      "sataPorts": 4,
+      "sataSnaps": ["Snap_SATA_0", "Snap_SATA_1", "Snap_SATA_2", "Snap_SATA_3"],
+      "pcieSlots": [
+        { "snap": "Snap_PCIe_0", "slotIndex": 0, "size": "x1", "pcieGen": "3.0", "lanes": 1, "source": "chipset" },
+        { "snap": "Snap_PCIe_1", "slotIndex": 1, "size": "x16", "pcieGen": "4.0", "lanes": 16, "source": "cpu" },
+        { "snap": "Snap_PCIe_3", "slotIndex": 3, "size": "x16", "pcieGen": "3.0", "lanes": 4, "source": "chipset" }
+      ],
+      "powerConnectors": [
+        { "snap": "Snap_Power_ATX24", "type": "power_atx24", "required": true },
+        { "snap": "Snap_Power_EPS8", "type": "power_eps8", "required": true },
+        { "snap": "Snap_Power_EPS4", "type": "power_eps4", "required": false }
+      ],
+      "fanHeaders": [
+        { "snap": "Snap_Fan_CPU", "label": "CPU_FAN", "pins": 4 },
+        { "snap": "Snap_Fan_Pump", "label": "PUMP_FAN", "pins": 4 },
+        { "snap": "Snap_Fan_Sys1", "label": "SYS_FAN1", "pins": 4 },
+        { "snap": "Snap_Fan_Sys2", "label": "SYS_FAN2", "pins": 4 }
+      ],
+      "headers": [
+        { "snap": "Snap_Header_FrontPanel", "type": "front_panel_header", "detail": "" },
+        { "snap": "Snap_Header_Audio", "type": "audio_header", "detail": "" },
+        { "snap": "Snap_Header_USB2", "type": "usb2_header", "detail": "" },
+        { "snap": "Snap_Header_USB3", "type": "usb3_header", "detail": "" },
+        { "snap": "Snap_Header_RGB", "type": "rgb_header", "detail": "12V/5V" }
+      ],
+      "standoffs": 9,
+      "lan": "Realtek RTL8125B 2.5 GbE",
+      "audio": "Realtek ALC1200 (7.1)",
+      "wifi": "",
+      "bluetooth": "",
+      "thunderbolt": "",
+      "ioShield": "separate",
+      "launchYear": 2020,
+      "notes": "Slots, ports and headers describe the 3D model (generic B550 mATX board, 244 x 244 mm, simplified hole pattern). The real MAG B550M MORTAR differs: 6 SATA ports, 2 PCIe x1 slots, a pre-installed I/O shield, and SATA support on the upper instead of the lower M.2 slot."
+    },
+    {
       "id": "mb-asrock-b650e-pg-riptide-wifi",
       "category": "motherboard",
       "manufacturer": "ASRock",
@@ -1215,6 +1279,63 @@
       "sataPowerSnap": ""
     },
     {
+      "id": "ssd-wd-black-sn770m-1tb",
+      "category": "storage",
+      "manufacturer": "Western Digital",
+      "name": "WD_BLACK SN770M 1 TB",
+      "model": "SSD_M2_2230",
+      "modelFile": "Gltbs/SSD_M2_2230.glb",
+      "partNumber": "WDS100T3X0G",
+      "type": "m2_nvme",
+      "formFactor": "M.2 2230",
+      "interfaceName": "PCIe 4.0 x4 NVMe",
+      "m2Size": "2230",
+      "m2Key": "M",
+      "capacityGb": 1000,
+      "seqReadMBs": 5150,
+      "seqWriteMBs": 4900,
+      "nandType": "TLC",
+      "dramCache": false,
+      "enduranceTbw": 600,
+      "rpm": 0,
+      "cacheMb": 0,
+      "recording": "",
+      "mountSnapType": "m2",
+      "needsSataDataCable": false,
+      "needsSataPowerCable": false,
+      "sataDataSnap": "",
+      "sataPowerSnap": ""
+    },
+    {
+      "id": "ssd-wd-blue-sa510-m2-1tb",
+      "category": "storage",
+      "manufacturer": "Western Digital",
+      "name": "Blue SA510 M.2 1 TB",
+      "model": "SSD_M2_2280",
+      "modelFile": "Gltbs/SSD_M2_2280.glb",
+      "partNumber": "WDS100T3B0B",
+      "type": "m2_sata",
+      "formFactor": "M.2 2280",
+      "interfaceName": "SATA III",
+      "m2Size": "2280",
+      "m2Key": "B+M",
+      "capacityGb": 1000,
+      "seqReadMBs": 560,
+      "seqWriteMBs": 520,
+      "nandType": "",
+      "dramCache": false,
+      "enduranceTbw": 400,
+      "rpm": 0,
+      "cacheMb": 0,
+      "recording": "",
+      "mountSnapType": "m2",
+      "needsSataDataCable": false,
+      "needsSataPowerCable": false,
+      "sataDataSnap": "",
+      "sataPowerSnap": "",
+      "notes": "The 3D model is the generic M.2 2280 NVMe card with an M key. The real SA510 has B and M key notches."
+    },
+    {
       "id": "ssd-samsung-870-evo-1tb",
       "category": "storage",
       "manufacturer": "Samsung",
@@ -1473,6 +1594,53 @@
       "resetButton": false,
       "launchYear": 2020,
       "notes": "Clearances, mounts and front I/O describe the 3D model (generic mid tower, no fans pre-installed, no reset button). The real 4000D Airflow differs: 453 x 230 x 466 mm, GPU up to 360 mm, CPU cooler up to 170 mm, PSU up to 220 mm (180 mm with the drive cage), 7 + 2 vertical slots, top radiator up to 280 mm, two 120 mm fans included, and it has a reset button."
+    },
+    {
+      "id": "case-deepcool-matrexx-30",
+      "category": "case",
+      "manufacturer": "DeepCool",
+      "name": "MATREXX 30",
+      "model": "PCCase_mATX",
+      "modelFile": "Gltbs/PCCase_mATX.glb",
+      "partNumber": "DP-MATX-MATREXX30",
+      "formFactor": "mini_tower",
+      "motherboardSupport": ["mATX", "ITX"],
+      "widthMm": 208.1,
+      "heightMm": 430.6,
+      "depthMm": 442.6,
+      "maxGpuLengthMm": 250,
+      "maxCpuCoolerHeightMm": 151,
+      "maxPsuLengthMm": 170,
+      "psuFormFactor": "ATX",
+      "expansionSlots": 4,
+      "motherboardSnap": "Snap_Motherboard",
+      "psuSnap": "Snap_PSU",
+      "pcieSnaps": [
+        "Snap_PCIe_0",
+        "Snap_PCIe_1",
+        "Snap_PCIe_2",
+        "Snap_PCIe_3"
+      ],
+      "driveBays": [
+        { "snap": "Snap_Drive25_0", "size": "2.5in", "snapType": "drive_25" },
+        { "snap": "Snap_Drive25_1", "size": "2.5in", "snapType": "drive_25" },
+        { "snap": "Snap_Drive35_0", "size": "3.5in", "snapType": "drive_35" },
+        { "snap": "Snap_Drive35_1", "size": "3.5in", "snapType": "drive_35" }
+      ],
+      "fanMounts": [
+        { "snap": "Snap_Fan_Front_0", "sizeMm": 120, "position": "front", "airflow": "intake", "layout": "1x120" },
+        { "snap": "Snap_Fan_Rear", "sizeMm": 120, "position": "rear", "airflow": "exhaust", "layout": "1x120" }
+      ],
+      "radiatorMounts": [],
+      "includedFans": 0,
+      "sidePanel": "tempered_glass",
+      "psuShroud": true,
+      "frontIoSnap": "Snap_FrontIO_Cables",
+      "frontIoCables": ["usb3_header", "usbc_header", "audio_header", "front_panel_header"],
+      "frontPanelLeads": ["PWR_SW", "PLED", "HDD_LED"],
+      "resetButton": false,
+      "launchYear": 0,
+      "notes": "Mounts, drive bays and front I/O describe the 3D model (generic mini tower, no fans pre-installed, no reset button). GPU, CPU cooler and PSU clearances match the real MATREXX 30, which otherwise differs: 193 x 378 x 406 mm, one 5.25\" and three 3.5\" bays, one 120 mm rear fan included, front I/O with USB 3.0 and USB 2.0 but no USB-C."
     }
   ],
   "powerSupplies": [

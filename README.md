@@ -59,14 +59,15 @@ Vorhandene Bauteile:
 
 | Kategorie | Modelle |
 | --- | --- |
-| Gehäuse | Midi-Tower (`PCCase_Mid`) |
+| Gehäuse | Midi-Tower (`PCCase_Mid`), Mini-Tower für mATX/ITX (`PCCase_mATX`) |
 | Mainboards (ATX) | AM4, AM5, LGA1700, LGA1851 |
+| Mainboards (mATX) | AM4 (`MB_AM4_mATX01`) |
 | CPUs | AM4, AM5, LGA1700, LGA1851 |
 | CPU-Kühler | Tower-Kühler 120 mm, Halterungen für AM4, AM5 und Intel |
 | Wärmeleitpaste | Spritze, Punkt, verteilt |
 | Arbeitsspeicher | DDR4, DDR5 |
 | Grafikkarten | GT 1030-, RTX 3060 Ti-, RTX 5090- und Arc B580-Klasse |
-| Speicher | M.2-SSD 2280, 2,5"-SATA-SSD, 3,5"-SATA-HDD |
+| Speicher | M.2-SSD 2280 und 2230, 2,5"-SATA-SSD, 3,5"-SATA-HDD |
 | Netzwerkkarte | X540-T2-Klasse |
 | Lüfter | 120 mm, 140 mm |
 | Netzteil | ATX-Netzteil, vollmodular (`PSU`) |
@@ -94,6 +95,10 @@ Das Auswahlmenü in der Werkstatt zeigt alle Bauteile aus `parts.json`: links di
 Kategorien, oben ein Suchfeld nach Namen. Ein Klick auf ein Teil legt es auf
 einen freien Platz auf der Werkbank, **Entfernen** nimmt es wieder weg. Die
 Taste **T** öffnet und schließt das Menü.
+
+Auf dem Tisch steht immer genau ein Gehäuse. Ein Klick auf ein anderes tauscht es
+aus, solange noch nichts eingebaut ist. Das neue Gehäuse kommt wie jedes andere
+Teil über `TeilBereitgestellt` an, das alte wird aus der Szene gelöscht.
 
 Für das Bausystem trägt jedes Teil auf dem Tisch die Komponente `BauTeil`:
 
@@ -141,6 +146,9 @@ FehlerFeedback.Instance.LoesePruefpunktAus("einschalttest");               // Ei
 Kühlerhalterung bzw. Kabelstecker gibt man in `variante` an
 (`"CPUCooler_Mount_AM5"`, `"Plug_Board_ATX24"`), Zustände des Teils in
 `merkmale` (`Merkmal.Verdreht`, `Merkmal.Schutzfolie`, `Merkmal.Umgedreht` …).
+Ob Grafikkarte und Kühler ins Gehäuse passen, prüfen die Regeln über das
+Mainboard: entweder beim Einbau, wenn das Mainboard schon mit `zielTeilId` =
+Gehäuse gemeldet ist, oder beim Einsetzen des bereits bestückten Mainboards.
 Das Objekt „Fehler-Feedback“ und die Prüfpunkte legt
 **PC Builder → Fehler-Feedback einrichten** in der Werkstatt-Szene an.
 

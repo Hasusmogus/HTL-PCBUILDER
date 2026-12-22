@@ -16,8 +16,14 @@ MonoBehaviour:
   - modelFile: Gltbs/PCCase_Mid.glb
     modell: {fileID: -7989014707264965441, guid: 3ae5606b96dc64ee587d9b7e4bdc71b4, type: 3}
     ausrichtung: {x: 0, y: 90, z: 90}
+  - modelFile: Gltbs/PCCase_mATX.glb
+    modell: {fileID: -4076641498932664717, guid: b604948729166be6fad0a710f1c3b78f, type: 3}
+    ausrichtung: {x: 0, y: 90, z: 90}
   - modelFile: Gltbs/MB_AM4_ATX01.glb
     modell: {fileID: 5509340559948515368, guid: a86845a0874996420b8ffb48ea3a795b, type: 3}
+    ausrichtung: {x: 0, y: 90, z: 90}
+  - modelFile: Gltbs/MB_AM4_mATX01.glb
+    modell: {fileID: 3666688005833394842, guid: 6ddd1bca73f701599aa84fbc699743a5, type: 3}
     ausrichtung: {x: 0, y: 90, z: 90}
   - modelFile: Gltbs/MB_AM5_ATX01.glb
     modell: {fileID: -840371408512917201, guid: 7a8c0a4097bc725dfb6afdcdd4cc1525, type: 3}
@@ -66,6 +72,9 @@ MonoBehaviour:
     ausrichtung: {x: 180, y: 0, z: 0}
   - modelFile: Gltbs/SSD_M2_2280.glb
     modell: {fileID: -2780470537390197680, guid: 29b8b99d34db4beafacec8918a954adb, type: 3}
+    ausrichtung: {x: 0, y: 0, z: 90}
+  - modelFile: Gltbs/SSD_M2_2230.glb
+    modell: {fileID: 5172245129850255959, guid: 361730ac043246716b544a6c9b20e17e, type: 3}
     ausrichtung: {x: 0, y: 0, z: 90}
   - modelFile: Gltbs/SSD_SATA_25.glb
     modell: {fileID: 8258305284636092657, guid: 1d5e8a4c9be7862bfb4ad74dc3e1356a, type: 3}

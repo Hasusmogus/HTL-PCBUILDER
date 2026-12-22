@@ -14,6 +14,10 @@ namespace PCBuilder.Fehler
         public FehlerEintrag eintrag;
         public MontageVersuch versuch;
 
+        /// <summary>Teil, das die Ursache ist, wenn es nicht das gerade eingebaute Teil ist (z. B. die
+        /// Grafikkarte auf einem Mainboard, das ins Gehäuse soll). Sonst null.</summary>
+        public UnityEngine.GameObject ursacheObjekt;
+
         // Werte für die Platzhalter {teil}, {ziel}, {ist}, {soll} im Katalogtext.
         public string teil = "", ziel = "", ist = "", soll = "";
 
@@ -59,7 +63,7 @@ namespace PCBuilder.Fehler
             void Add(Befund b) { if (b != null) befunde.Add(b); }
 
             var board = teile.Finde<TeileDaten.Mainboard>(v.zielTeilId);
-            var gehaeuse = teile.Finde<TeileDaten.Gehaeuse>(v.zielTeilId) ?? z.FindeTeil<TeileDaten.Gehaeuse>(teile);
+            var gehaeuse = FindeGehaeuseVon(v.zielTeilId, z);
 
             // RAM
             var ram = teile.Finde<TeileDaten.Ram>(v.teilId);
@@ -89,9 +93,8 @@ namespace PCBuilder.Fehler
                 if (!string.IsNullOrEmpty(v.variante) && !string.IsNullOrEmpty(board.coolerMountKit) && v.variante != board.coolerMountKit)
                     Add(Neu("kuehler_falsche_halterung", v, kuehler.name, board.name, v.variante, board.coolerMountKit,
                         new[] { "Mount" }, new[] { "Socket_" }));
-                else if (gehaeuse != null && gehaeuse.maxCpuCoolerHeightMm > 0 && kuehler.heightMm > gehaeuse.maxCpuCoolerHeightMm)
-                    Add(Neu("kuehler_zu_hoch", v, kuehler.name, gehaeuse.name, Zahl(kuehler.heightMm), Zahl(gehaeuse.maxCpuCoolerHeightMm),
-                        new string[0], new string[0]));
+                else if (IstZuHoch(kuehler, gehaeuse))
+                    Add(KuehlerZuHoch(v, kuehler, gehaeuse));
                 else
                 {
                     if (v.Hat(Merkmal.Schutzfolie))
@@ -120,9 +123,8 @@ namespace PCBuilder.Fehler
                 if (slot != null && SlotBreite(gpu.pcieConnector) > SlotBreite(slot.size))
                     Add(Neu("gpu_falscher_slot", v, gpu.name, board.name, gpu.pcieConnector, slot.size,
                         new[] { "Contacts" }, new[] { PcieKnoten(slot) }));
-                else if (gehaeuse != null && gehaeuse.maxGpuLengthMm > 0 && gpu.lengthMm > gehaeuse.maxGpuLengthMm)
-                    Add(Neu("gpu_zu_lang", v, gpu.name, gehaeuse.name, Zahl(gpu.lengthMm), Zahl(gehaeuse.maxGpuLengthMm),
-                        new[] { "Shroud" }, new string[0]));
+                else if (IstZuLang(gpu, gehaeuse))
+                    Add(GpuZuLang(v, gpu, gehaeuse));
                 else
                 {
                     var psu = z.FindeTeil<TeileDaten.Netzteil>(teile);
@@ -175,6 +177,18 @@ namespace PCBuilder.Fehler
                 else if (!z.Ist(Zustand.AbstandshalterMontiert))
                     Add(Neu("abstandshalter_fehlen", v, neuesBoard.name, zielGehaeuse.name, "", "",
                         new[] { "Mount_" }, new string[0]));
+
+                // Das Mainboard darf auch außerhalb des Gehäuses bestückt werden. Was schon darauf
+                // sitzt, muss deshalb beim Einsetzen ins Gehäuse passen.
+                foreach (var e in z.An(neuesBoard.id))
+                {
+                    var g = teile.Finde<TeileDaten.Gpu>(e.teilId);
+                    if (IstZuLang(g, zielGehaeuse))
+                        Add(GpuZuLang(v, g, zielGehaeuse, e.teilObjekt));
+                    var k = teile.Finde<TeileDaten.Kuehler>(e.teilId);
+                    if (IstZuHoch(k, zielGehaeuse) && e.zielSnap == neuesBoard.cpuCoolerSnap)
+                        Add(KuehlerZuHoch(v, k, zielGehaeuse, e.teilObjekt));
+                }
             }
 
             // Kabelstecker
@@ -321,6 +335,45 @@ namespace PCBuilder.Fehler
                 knotenAmTeil = knotenAmTeil.Where(k => !string.IsNullOrEmpty(k)).ToList(),
                 knotenAmZiel = knotenAmZiel.Where(k => !string.IsNullOrEmpty(k)).ToList()
             };
+        }
+
+        /// <summary>
+        /// Das Gehäuse, um das es beim Einbau am Ziel-Teil geht: das Ziel selbst oder das Gehäuse, in
+        /// dem es eingebaut ist. Sonst ein Gehäuse, das selbst als Einbau gemeldet wurde.
+        /// </summary>
+        private TeileDaten.Gehaeuse FindeGehaeuseVon(string zielTeilId, BauZustand z)
+        {
+            var ziel = teile.Finde<TeileDaten.Gehaeuse>(zielTeilId);
+            if (ziel != null) return ziel;
+            foreach (var e in z.Einbauten)
+            {
+                if (e.teilId != zielTeilId) continue;
+                var gehaeuse = teile.Finde<TeileDaten.Gehaeuse>(e.zielTeilId);
+                if (gehaeuse != null) return gehaeuse;
+            }
+            return z.FindeTeil<TeileDaten.Gehaeuse>(teile);
+        }
+
+        private static bool IstZuLang(TeileDaten.Gpu gpu, TeileDaten.Gehaeuse gehaeuse) =>
+            gpu != null && gehaeuse != null && gehaeuse.maxGpuLengthMm > 0 && gpu.lengthMm > gehaeuse.maxGpuLengthMm;
+
+        private static bool IstZuHoch(TeileDaten.Kuehler kuehler, TeileDaten.Gehaeuse gehaeuse) =>
+            kuehler != null && gehaeuse != null && gehaeuse.maxCpuCoolerHeightMm > 0 && kuehler.heightMm > gehaeuse.maxCpuCoolerHeightMm;
+
+        private Befund GpuZuLang(MontageVersuch v, TeileDaten.Gpu gpu, TeileDaten.Gehaeuse gehaeuse, UnityEngine.GameObject ursache = null)
+        {
+            var b = Neu("gpu_zu_lang", v, gpu.name, gehaeuse.name, Zahl(gpu.lengthMm), Zahl(gehaeuse.maxGpuLengthMm),
+                new[] { "Shroud" }, new string[0]);
+            if (b != null) b.ursacheObjekt = ursache;
+            return b;
+        }
+
+        private Befund KuehlerZuHoch(MontageVersuch v, TeileDaten.Kuehler kuehler, TeileDaten.Gehaeuse gehaeuse, UnityEngine.GameObject ursache = null)
+        {
+            var b = Neu("kuehler_zu_hoch", v, kuehler.name, gehaeuse.name, Zahl(kuehler.heightMm), Zahl(gehaeuse.maxCpuCoolerHeightMm),
+                new string[0], new string[0]);
+            if (b != null) b.ursacheObjekt = ursache;
+            return b;
         }
 
         private TeileDaten.Cpu FindeCpuAuf(string boardId, BauZustand z)
