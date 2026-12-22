@@ -88,6 +88,26 @@ Vorhandene Bauteile:
    `.glb`), `modelFile` der Pfad relativ zu `Assets/Models`. Snap-Namen exakt
    so übernehmen, wie sie im Modell heißen.
 
+## Teile-Auswahl
+
+Das Auswahlmenü in der Werkstatt zeigt alle Bauteile aus `parts.json`: links die
+Kategorien, oben ein Suchfeld nach Namen. Ein Klick auf ein Teil legt es auf
+einen freien Platz auf der Werkbank, **Entfernen** nimmt es wieder weg. Die
+Taste **T** öffnet und schließt das Menü.
+
+Für das Bausystem trägt jedes Teil auf dem Tisch die Komponente `BauTeil`:
+
+```csharp
+arbeitsTisch.TeilBereitgestellt += teil => { /* neues Teil: teil.TeilId, teil.gameObject */ };
+teil.Eingebaut = true;   // nach der Montage, danach zählt es nicht mehr als "auf dem Tisch"
+```
+
+**PC Builder → Teile-Auswahl einrichten** legt das Menü in der Werkstatt-Szene
+an und ordnet jedem `modelFile` sein Modell zu (`Assets/Models/TeileModelle.asset`).
+Den Befehl erneut ausführen, wenn in `parts.json` ein neues Modell dazukommt
+oder die Werkstatt-Szene neu aufgebaut wurde. Liegt ein Teil falsch herum auf
+dem Tisch, lässt sich seine `Ausrichtung` in diesem Asset ändern.
+
 ## Fehler-Feedback
 
 Häufige Anfängerfehler stehen im Fehlerkatalog

@@ -1,0 +1,218 @@
+/* Auswahlmenü für Bauteile: links die Kategorien, rechts daneben Suchfeld und Teileliste.
+   Farben passend zum Start Screen. Das Menü ist deckend, weil die Kamera nur den Bereich
+   daneben zeichnet. */
+
+.teile-menu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 580px;
+    flex-direction: row;
+    background-color: rgb(24, 26, 32);
+}
+
+.teile-knopf {
+    height: 40px;
+    margin: 0;
+    padding: 0 16px;
+    font-size: 17px;
+    color: rgb(235, 238, 245);
+    background-color: rgb(52, 58, 72);
+    border-width: 0;
+    border-radius: 6px;
+}
+
+.teile-knopf:hover { background-color: rgb(70, 110, 200); }
+.teile-knopf:active { background-color: rgb(50, 85, 160); }
+
+.teile-oeffnen {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    height: 52px;
+    font-size: 20px;
+}
+
+/* Taskbar mit den Kategorien */
+.teile-kategorien {
+    width: 176px;
+    flex-shrink: 0;
+    padding: 16px 0;
+    background-color: rgb(17, 19, 24);
+}
+
+.teile-kategorie {
+    height: 56px;
+    margin: 0;
+    padding: 0 12px 0 16px;
+    font-size: 18px;
+    -unity-text-align: middle-left;
+    color: rgb(170, 176, 190);
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-left-width: 4px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 0;
+}
+
+.teile-kategorie:hover {
+    color: rgb(235, 238, 245);
+    background-color: rgb(38, 42, 52);
+}
+
+.teile-kategorie--aktiv {
+    color: rgb(235, 238, 245);
+    background-color: rgb(38, 42, 52);
+    border-left-color: rgb(110, 160, 255);
+}
+
+/* Kopf, Suche, Liste */
+.teile-bereich {
+    flex-grow: 1;
+    flex-basis: 0;
+    padding: 20px;
+}
+
+.teile-kopf {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.teile-titel {
+    font-size: 26px;
+    padding: 0;
+    -unity-font-style: bold;
+    color: rgb(235, 238, 245);
+}
+
+.teile-suchzeile {
+    flex-direction: row;
+    margin-bottom: 16px;
+}
+
+.teile-suche {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 40px;
+    margin: 0;
+    font-size: 18px;
+}
+
+.teile-suche > .unity-text-field__input {
+    padding: 0 12px;
+    color: rgb(235, 238, 245);
+    background-color: rgb(38, 42, 52);
+    border-width: 2px;
+    border-color: rgb(52, 58, 72);
+    border-radius: 6px;
+    --unity-cursor-color: rgb(235, 238, 245);
+}
+
+.teile-suche .unity-base-text-field__input--placeholder { color: rgb(130, 136, 150); }
+
+.teile-suchzeile > .teile-knopf { margin-left: 8px; }
+
+.teile-suche:focus > .unity-text-field__input { border-color: rgb(110, 160, 255); }
+
+.teile-liste { flex-grow: 1; flex-basis: 0; }
+
+/* Schmaler, dunkler Scrollbalken ohne Pfeile */
+.teile-menu .unity-scroller--vertical {
+    width: 8px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.teile-menu .unity-scroller--vertical > .unity-repeat-button { display: none; }
+
+.teile-menu .unity-scroller--vertical > .unity-scroller__slider {
+    width: 8px;
+    margin: 0;
+}
+
+.teile-menu .unity-scroller--vertical .unity-base-slider__tracker {
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.teile-menu .unity-scroller--vertical .unity-base-slider__dragger {
+    left: 0;
+    width: 8px;
+    border-width: 0;
+    border-radius: 4px;
+    background-color: rgb(70, 77, 94);
+}
+
+.teile-karte {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    margin: 0 8px 8px 0;
+    padding: 12px 14px;
+    background-color: rgb(38, 42, 52);
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 8px;
+}
+
+.teile-karte:hover { background-color: rgb(52, 58, 72); }
+.teile-karte:active { background-color: rgb(50, 85, 160); }
+.teile-karte--auf-tisch { border-color: rgb(80, 150, 100); }
+
+.teile-karte-text {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.teile-karte-name {
+    padding: 0;
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: rgb(235, 238, 245);
+    white-space: normal;
+}
+
+.teile-karte-daten {
+    padding: 0;
+    margin-top: 4px;
+    font-size: 15px;
+    color: rgb(165, 172, 188);
+    white-space: normal;
+}
+
+.teile-karte-anzahl {
+    padding: 0;
+    margin-top: 4px;
+    font-size: 15px;
+    color: rgb(150, 220, 160);
+}
+
+.teile-karte > .teile-knopf {
+    margin-left: 10px;
+    flex-shrink: 0;
+    background-color: rgb(70, 77, 94);
+}
+
+.teile-karte > .teile-knopf:hover { background-color: rgb(150, 60, 55); }
+
+.teile-leer {
+    margin: 24px 0 12px 0;
+    font-size: 18px;
+    color: rgb(200, 204, 214);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.teile-meldung {
+    min-height: 28px;
+    margin-top: 12px;
+    padding: 0;
+    font-size: 17px;
+    color: rgb(150, 220, 160);
+    white-space: normal;
+}
+
+.teile-meldung--fehler { color: rgb(255, 170, 160); }
