@@ -32,14 +32,14 @@ namespace PCBuilder.Fehler
         }
 
         [Serializable] public class Ram { public string id, name, memoryType; public int speedMhz, moduleCount; }
-        [Serializable] public class Gpu { public string id, name, pcieConnector; public float lengthMm; public int pcieLanes, recommendedPsuW; public List<Anschluss> powerConnectors = new List<Anschluss>(); }
+        [Serializable] public class Gpu { public string id, name, pcieConnector, profile; public float lengthMm; public int pcieLanes, recommendedPsuW; public List<Anschluss> powerConnectors = new List<Anschluss>(); }
         [Serializable] public class Speicher { public string id, name, type, interfaceName, m2Size; }
 
         [Serializable] public class FanMount { public string snap, position, airflow; public int sizeMm; }
         [Serializable]
         public class Gehaeuse
         {
-            public string id, name;
+            public string id, name, expansionSlotProfile;
             public List<string> motherboardSupport = new List<string>();
             public float maxGpuLengthMm, maxCpuCoolerHeightMm;
             public List<FanMount> fanMounts = new List<FanMount>();

@@ -43,6 +43,8 @@ namespace PCBuilder.Werkstatt
 
         private readonly List<BauTeil> teile = new List<BauTeil>();
         private int naechsterSatz = 1;
+        // Das Gehäuse, das beim Start in der Szene steht, hat Slots in voller Höhe.
+        private bool lowProfileSlots;
 
         /// <summary>Ein Teil liegt neu auf dem Tisch und kann eingebaut werden.</summary>
         public event Action<BauTeil> TeilBereitgestellt;
@@ -147,6 +149,8 @@ namespace PCBuilder.Werkstatt
             }
             Vernichte(alt);
             teile.Add(neu);
+            lowProfileSlots = teil.LowProfileSlots;
+            foreach (var t in teile) WaehleSlotblende(t.gameObject);
             TeilBereitgestellt?.Invoke(neu);
             meldung = $"{teil.AnzeigeName} steht jetzt auf dem Tisch.";
             return true;
@@ -230,15 +234,18 @@ namespace PCBuilder.Werkstatt
         }
 
         /// <summary>
-        /// Low-Profile-Karten bringen beide Slotblenden im Modell mit. Montiert ist immer nur eine:
-        /// die volle Höhe, weil alle Gehäuse Slots in voller Höhe haben.
+        /// Low-Profile-Karten bringen beide Slotblenden im Modell mit. Gezeigt wird nur die, die zum
+        /// Gehäuse passt. Die andere bleibt als abgeschalteter Renderer erhalten, damit der Platz für
+        /// die lange Blende auf dem Tisch frei bleibt und die Karte beim Gehäusewechsel nirgends anstößt.
         /// </summary>
-        private static void WaehleSlotblende(GameObject karte)
+        private void WaehleSlotblende(GameObject karte)
         {
-            var knoten = karte.GetComponentsInChildren<Transform>();
-            if (!knoten.Any(k => k.name.EndsWith(BlendeVoll))) return;
-            foreach (var k in knoten.Where(k => k.name.EndsWith(BlendeLowProfile)))
-                k.gameObject.SetActive(false);
+            var blenden = karte.GetComponentsInChildren<Renderer>();
+            var voll = blenden.FirstOrDefault(r => r.name.EndsWith(BlendeVoll));
+            var kurz = blenden.FirstOrDefault(r => r.name.EndsWith(BlendeLowProfile));
+            if (voll == null || kurz == null) return;
+            voll.enabled = !lowProfileSlots;
+            kurz.enabled = lowProfileSlots;
         }
 
         /// <summary>

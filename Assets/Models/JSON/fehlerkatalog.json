@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "info": {
     "title": "HTL-PCBUILDER Fehlerkatalog",
-    "updated": "2026-12-16",
+    "updated": "2026-12-22",
     "notes": [
       "Häufige Anfängerfehler beim PC-Bau. Grundlage für das Fehler-Feedback (Issue #9).",
       "klasse 1 = physisch unmöglich: das Teil lässt sich nicht montieren, die Ursache wird hervorgehoben.",
@@ -66,6 +66,17 @@
       "erkennung": "Kühler [heightMm] größer als Gehäuse [maxCpuCoolerHeightMm], auch beim Einsetzen eines Mainboards mit montiertem Kühler",
       "erklaerung": "{teil} ist {ist} mm hoch, ins Gehäuse passen nur {soll} mm. Das Seitenteil ließe sich nicht mehr schließen.",
       "loesung": "Wähle einen niedrigeren Kühler oder ein breiteres Gehäuse.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "gpu_volle_hoehe",
+      "klasse": 1,
+      "titel": "Grafikkarte zu hoch für das Slim-Gehäuse",
+      "beispiel": "Normale Grafikkarte in ein Slim-Gehäuse mit Low-Profile-Slots",
+      "erkennung": "GPU [profile] full_height, Gehäuse [expansionSlotProfile] low_profile, auch beim Einsetzen eines Mainboards mit gesteckter Grafikkarte",
+      "erklaerung": "{teil} hat die volle Bauhöhe. {ziel} hat nur Slots für flache Low-Profile-Karten, der Deckel ließe sich nicht schließen.",
+      "loesung": "Wähle eine Low-Profile-Grafikkarte oder ein höheres Gehäuse.",
       "konsequenz": "",
       "pruefpunkt": ""
     },

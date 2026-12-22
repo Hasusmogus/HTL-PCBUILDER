@@ -123,8 +123,8 @@ namespace PCBuilder.Fehler
                 if (slot != null && SlotBreite(gpu.pcieConnector) > SlotBreite(slot.size))
                     Add(Neu("gpu_falscher_slot", v, gpu.name, board.name, gpu.pcieConnector, slot.size,
                         new[] { "Contacts" }, new[] { PcieKnoten(slot) }));
-                else if (IstZuLang(gpu, gehaeuse))
-                    Add(GpuZuLang(v, gpu, gehaeuse));
+                else if (GpuPasstNicht(v, gpu, gehaeuse) is Befund passtNicht)
+                    Add(passtNicht);
                 else
                 {
                     var psu = z.FindeTeil<TeileDaten.Netzteil>(teile);
@@ -182,9 +182,7 @@ namespace PCBuilder.Fehler
                 // sitzt, muss deshalb beim Einsetzen ins Gehäuse passen.
                 foreach (var e in z.An(neuesBoard.id))
                 {
-                    var g = teile.Finde<TeileDaten.Gpu>(e.teilId);
-                    if (IstZuLang(g, zielGehaeuse))
-                        Add(GpuZuLang(v, g, zielGehaeuse, e.teilObjekt));
+                    Add(GpuPasstNicht(v, teile.Finde<TeileDaten.Gpu>(e.teilId), zielGehaeuse, e.teilObjekt));
                     var k = teile.Finde<TeileDaten.Kuehler>(e.teilId);
                     if (IstZuHoch(k, zielGehaeuse) && e.zielSnap == neuesBoard.cpuCoolerSnap)
                         Add(KuehlerZuHoch(v, k, zielGehaeuse, e.teilObjekt));
@@ -354,16 +352,19 @@ namespace PCBuilder.Fehler
             return z.FindeTeil<TeileDaten.Gehaeuse>(teile);
         }
 
-        private static bool IstZuLang(TeileDaten.Gpu gpu, TeileDaten.Gehaeuse gehaeuse) =>
-            gpu != null && gehaeuse != null && gehaeuse.maxGpuLengthMm > 0 && gpu.lengthMm > gehaeuse.maxGpuLengthMm;
-
         private static bool IstZuHoch(TeileDaten.Kuehler kuehler, TeileDaten.Gehaeuse gehaeuse) =>
             kuehler != null && gehaeuse != null && gehaeuse.maxCpuCoolerHeightMm > 0 && kuehler.heightMm > gehaeuse.maxCpuCoolerHeightMm;
 
-        private Befund GpuZuLang(MontageVersuch v, TeileDaten.Gpu gpu, TeileDaten.Gehaeuse gehaeuse, UnityEngine.GameObject ursache = null)
+        /// <summary>Befund, wenn die Grafikkarte zu hoch oder zu lang für das Gehäuse ist, sonst null.</summary>
+        private Befund GpuPasstNicht(MontageVersuch v, TeileDaten.Gpu gpu, TeileDaten.Gehaeuse gehaeuse, UnityEngine.GameObject ursache = null)
         {
-            var b = Neu("gpu_zu_lang", v, gpu.name, gehaeuse.name, Zahl(gpu.lengthMm), Zahl(gehaeuse.maxGpuLengthMm),
-                new[] { "Shroud" }, new string[0]);
+            if (gpu == null || gehaeuse == null) return null;
+            Befund b = null;
+            if (gehaeuse.expansionSlotProfile == "low_profile" && gpu.profile != "low_profile")
+                b = Neu("gpu_volle_hoehe", v, gpu.name, gehaeuse.name, "", "", new[] { "Bracket_FullHeight", "Shroud" }, new string[0]);
+            else if (gehaeuse.maxGpuLengthMm > 0 && gpu.lengthMm > gehaeuse.maxGpuLengthMm)
+                b = Neu("gpu_zu_lang", v, gpu.name, gehaeuse.name, Zahl(gpu.lengthMm), Zahl(gehaeuse.maxGpuLengthMm),
+                    new[] { "Shroud" }, new string[0]);
             if (b != null) b.ursacheObjekt = ursache;
             return b;
         }

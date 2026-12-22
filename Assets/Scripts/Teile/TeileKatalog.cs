@@ -20,6 +20,7 @@ namespace PCBuilder.Teile
         public int cores, threads, tdpW, tdpRatingW, speedMhz, casLatency, moduleCount, totalCapacityGb;
         public int vramGb, capacityGb, wattage, sizeMm, rpmMax, ports, maxGpuLengthMm, maxCpuCoolerHeightMm;
         public float heightMm, lengthMm, contentsG, thermalConductivityWmK;
+        public string expansionSlotProfile;
         public List<string> motherboardSupport;
 
         /// <summary>Hersteller und Name, so wie sie dem Spieler angezeigt und durchsucht werden.</summary>
@@ -27,6 +28,9 @@ namespace PCBuilder.Teile
 
         /// <summary>Wie viele Modelle zu diesem Teil gehören (ein RAM-Kit besteht aus mehreren Riegeln).</summary>
         public int Stueckzahl => Mathf.Max(1, moduleCount);
+
+        /// <summary>Gehäuse, dessen Slots nur Low-Profile-Karten mit kurzer Slotblende aufnehmen.</summary>
+        public bool LowProfileSlots => expansionSlotProfile == "low_profile";
 
         /// <summary>Die wichtigsten technischen Daten in einer Zeile.</summary>
         public string Kurzbeschreibung
@@ -36,10 +40,10 @@ namespace PCBuilder.Teile
                 switch (category)
                 {
                     case "case": return Zeile(Bauform(formFactor), string.Join("/", motherboardSupport ?? new List<string>()),
-                                               $"GPU bis {maxGpuLengthMm} mm", $"Kühler bis {maxCpuCoolerHeightMm} mm");
+                                               LowProfileSlots ? "Low-Profile-Slots" : "", $"GPU bis {maxGpuLengthMm} mm", $"Kühler bis {maxCpuCoolerHeightMm} mm");
                     case "motherboard": return Zeile($"Sockel {socket}", chipset, memoryType, formFactor);
                     case "cpu": return Zeile($"Sockel {socket}", $"{cores} Kerne / {threads} Threads", $"{tdpW} W");
-                    case "cpu_cooler": return Zeile($"{Zahl(heightMm)} mm hoch", $"bis {tdpRatingW} W");
+                    case "cpu_cooler": return Zeile($"{Zahl(heightMm)} mm hoch", tdpRatingW > 0 ? $"bis {tdpRatingW} W" : "");
                     case "thermal_paste": return Zeile($"{Zahl(contentsG)} g", $"{Zahl(thermalConductivityWmK)} W/mK");
                     case "ram": return Zeile($"{totalCapacityGb} GB", $"{memoryType}-{speedMhz}", $"CL{casLatency}", $"{Stueckzahl} Riegel");
                     case "gpu": return Zeile($"{vramGb} GB {vramType}", $"{Zahl(lengthMm)} mm lang", $"{tdpW} W");
@@ -65,6 +69,7 @@ namespace PCBuilder.Teile
             {
                 case "mid_tower": return "Midi-Tower";
                 case "mini_tower": return "Mini-Tower";
+                case "slim_desktop": return "Slim-Desktop";
                 default: return formFactor;
             }
         }
