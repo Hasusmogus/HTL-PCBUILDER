@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "info": {
+    "title": "HTL-PCBUILDER Fehlerkatalog",
+    "updated": "2026-12-16",
+    "notes": [
+      "Häufige Anfängerfehler beim PC-Bau. Grundlage für das Fehler-Feedback (Issue #9).",
+      "klasse 1 = physisch unmöglich: das Teil lässt sich nicht montieren, die Ursache wird hervorgehoben.",
+      "klasse 2 = montierbar, aber falsch: Warnung mit Option fortzufahren; die Konsequenz zeigt sich am Prüfpunkt 'pruefpunkt'.",
+      "klasse 3 = funktionsfähig, aber suboptimal: Hinweis ohne Unterbrechung.",
+      "erkennung beschreibt das Erkennungsmerkmal in Worten; umgesetzt ist es in Assets/Scripts/Fehler/FehlerRegeln.cs unter derselben id. Felder in eckigen Klammern sind Schlüssel aus parts.json.",
+      "In erklaerung, loesung und konsequenz werden {teil}, {ziel}, {ist} und {soll} durch die Werte des konkreten Falls ersetzt.",
+      "Prüfpunkte: einschalttest (erster Start / POST), temperaturtest (CPU unter Last), lasttest (ganzes System unter Last)."
+    ]
+  },
+  "fehler": [
+    {
+      "id": "ram_falscher_typ",
+      "klasse": 1,
+      "titel": "Falscher Arbeitsspeicher-Typ",
+      "beispiel": "DDR4-Riegel in ein AM5-Mainboard (DDR5) stecken",
+      "erkennung": "RAM [memoryType] ungleich Mainboard [memoryType]",
+      "erklaerung": "{teil} ist {ist}-Speicher, das Mainboard hat aber {soll}-Slots. Die Kerbe in der Kontaktleiste sitzt bei DDR4 und DDR5 an einer anderen Stelle, deshalb passt der Riegel nicht in den Slot.",
+      "loesung": "Verwende Arbeitsspeicher vom Typ {soll}.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "cpu_falscher_sockel",
+      "klasse": 1,
+      "titel": "CPU passt nicht in den Sockel",
+      "beispiel": "AM4-Prozessor in ein LGA1700-Mainboard setzen",
+      "erkennung": "CPU [socket] ungleich Mainboard [socket]",
+      "erklaerung": "{teil} braucht den Sockel {ist}, das Mainboard hat aber {soll}. Form, Größe und Kontakte der Sockel sind unterschiedlich.",
+      "loesung": "Wähle eine CPU für den Sockel {soll} oder ein passendes Mainboard.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "cpu_falsch_ausgerichtet",
+      "klasse": 1,
+      "titel": "CPU verdreht eingesetzt",
+      "beispiel": "CPU um 90° gedreht in den Sockel legen",
+      "erkennung": "Montageversuch einer CPU mit Merkmal 'verdreht' (Pin-1-Markierung zeigt nicht zur Markierung am Sockel)",
+      "erklaerung": "Die CPU ist verdreht. Das goldene Dreieck auf der CPU muss zur Markierung am Sockel zeigen, sonst passen Kerben und Kontakte nicht.",
+      "loesung": "Drehe die CPU, bis das Dreieck zur Markierung am Sockel zeigt, und lege sie ohne Druck ein.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "kuehler_falsche_halterung",
+      "klasse": 1,
+      "titel": "Falsche Kühlerhalterung",
+      "beispiel": "Intel-Halterung auf einem AM5-Mainboard verwenden",
+      "erkennung": "Halterung (Variante) ungleich Mainboard [coolerMountKit]",
+      "erklaerung": "Die Halterung {ist} passt nicht zum Lochabstand des Mainboards. Für dieses Mainboard brauchst du {soll}.",
+      "loesung": "Nimm die Halterung {soll} aus dem Zubehör des Kühlers.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "kuehler_zu_hoch",
+      "klasse": 1,
+      "titel": "CPU-Kühler zu hoch für das Gehäuse",
+      "beispiel": "Großen Tower-Kühler in ein schmales Gehäuse einbauen",
+      "erkennung": "Kühler [heightMm] größer als Gehäuse [maxCpuCoolerHeightMm]",
+      "erklaerung": "{teil} ist {ist} mm hoch, ins Gehäuse passen nur {soll} mm. Das Seitenteil ließe sich nicht mehr schließen.",
+      "loesung": "Wähle einen niedrigeren Kühler oder ein breiteres Gehäuse.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "gpu_zu_lang",
+      "klasse": 1,
+      "titel": "Grafikkarte zu lang für das Gehäuse",
+      "beispiel": "Lange High-End-Grafikkarte stößt an den Frontlüfter",
+      "erkennung": "GPU [lengthMm] größer als Gehäuse [maxGpuLengthMm]",
+      "erklaerung": "{teil} ist {ist} mm lang, im Gehäuse ist nur Platz für {soll} mm.",
+      "loesung": "Wähle eine kürzere Grafikkarte oder ein größeres Gehäuse.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "gpu_falscher_slot",
+      "klasse": 1,
+      "titel": "Grafikkarte in zu kurzem PCIe-Slot",
+      "beispiel": "x16-Grafikkarte in einen x1-Slot stecken",
+      "erkennung": "GPU [pcieConnector] länger als Slot [pcieSlots.size]",
+      "erklaerung": "{teil} hat einen {ist}-Stecker, der Slot ist aber nur {soll} lang. Der Stecker passt nicht hinein.",
+      "loesung": "Stecke die Grafikkarte in den obersten x16-Slot.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "m2_falsche_groesse",
+      "klasse": 1,
+      "titel": "M.2-SSD passt nicht in den Slot",
+      "beispiel": "M.2 22110-SSD in einen Slot für 2242 bis 2280",
+      "erkennung": "SSD [m2Size] nicht in Slot [m2Slots.sizes]",
+      "erklaerung": "{teil} hat die Länge {ist}, der Slot unterstützt nur {soll}. Für diese Länge gibt es keine Befestigungsschraube.",
+      "loesung": "Wähle eine SSD in einer unterstützten Länge.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "mainboard_formfaktor",
+      "klasse": 1,
+      "titel": "Mainboard zu groß für das Gehäuse",
+      "beispiel": "E-ATX-Mainboard in ein Gehäuse für ATX",
+      "erkennung": "Mainboard [formFactor] nicht in Gehäuse [motherboardSupport]",
+      "erklaerung": "{teil} hat den Formfaktor {ist}, das Gehäuse unterstützt nur {soll}. Die Schraublöcher passen nicht zu den Abstandshaltern.",
+      "loesung": "Wähle ein Mainboard in einem unterstützten Formfaktor.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "stecker_falsch",
+      "klasse": 1,
+      "titel": "Stecker passt nicht in den Anschluss",
+      "beispiel": "PCIe-8-Pin-Kabel in den EPS-8-Pin-Anschluss der CPU",
+      "erkennung": "Kabelstecker [plugs.matesWith] ungleich Anschlusstyp am Ziel",
+      "erklaerung": "Der Stecker ist für {ist}, der Anschluss ist aber {soll}. Die Steckerformen sind codiert, damit man sie nicht vertauschen kann.",
+      "loesung": "Suche den Anschluss vom Typ {ist} oder nimm das passende Kabel.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "abstandshalter_fehlen",
+      "klasse": 2,
+      "titel": "Mainboard ohne Abstandshalter eingebaut",
+      "beispiel": "Mainboard direkt auf das Gehäuseblech schrauben",
+      "erkennung": "Mainboard wird ins Gehäuse montiert, Bauzustand ohne 'abstandshalter_montiert'",
+      "erklaerung": "Du baust das Mainboard ohne Abstandshalter ein. Die Lötstellen auf der Rückseite berühren dann das Gehäuseblech.",
+      "loesung": "Schraube zuerst die Abstandshalter ins Gehäuse.",
+      "konsequenz": "Kurzschluss: Die Rückseite des Mainboards liegt auf dem Blech. Der PC geht beim Einschalten sofort wieder aus, im schlimmsten Fall wird das Mainboard beschädigt.",
+      "pruefpunkt": "einschalttest"
+    },
+    {
+      "id": "schutzfolie_kuehler",
+      "klasse": 2,
+      "titel": "Schutzfolie am Kühler nicht entfernt",
+      "beispiel": "Kühler mit Folie auf der Bodenplatte montieren",
+      "erkennung": "Kühler-Montage mit Merkmal 'schutzfolie'",
+      "erklaerung": "Auf der Bodenplatte von {teil} klebt noch die Schutzfolie. Sie isoliert die Wärme fast vollständig.",
+      "loesung": "Zieh die Folie von der Bodenplatte ab, bevor du den Kühler aufsetzt.",
+      "konsequenz": "Überhitzung: Die Folie blockiert die Wärmeabgabe. Die CPU erreicht in Sekunden ihre Höchsttemperatur und drosselt sich oder schaltet ab.",
+      "pruefpunkt": "temperaturtest"
+    },
+    {
+      "id": "waermeleitpaste_fehlt",
+      "klasse": 2,
+      "titel": "Keine Wärmeleitpaste aufgetragen",
+      "beispiel": "Kühler direkt auf die blanke CPU setzen",
+      "erkennung": "Kühler-Montage, Bauzustand ohne 'waermeleitpaste_aufgetragen' und Kühler ohne vorab aufgetragene Paste",
+      "erklaerung": "Zwischen CPU und Kühler ist keine Wärmeleitpaste. Die winzigen Luftspalte leiten Wärme sehr schlecht.",
+      "loesung": "Trage einen erbsengroßen Punkt Wärmeleitpaste in der Mitte der CPU auf.",
+      "konsequenz": "Überhitzung: Ohne Wärmeleitpaste wird die CPU unter Last viel zu heiß und taktet stark herunter.",
+      "pruefpunkt": "temperaturtest"
+    },
+    {
+      "id": "cpu_luefter_falscher_header",
+      "klasse": 2,
+      "titel": "CPU-Lüfter am falschen Anschluss",
+      "beispiel": "CPU-Lüfter an SYS_FAN1 statt CPU_FAN anstecken",
+      "erkennung": "Lüfterkabel des CPU-Kühlers an einem Mainboard-Lüfteranschluss mit [fanHeaders.label] ungleich Kühler [fanHeader]",
+      "erklaerung": "Du steckst den CPU-Lüfter an {ist}. Das Mainboard überwacht den CPU-Lüfter nur an {soll}.",
+      "loesung": "Stecke das Lüfterkabel des Kühlers an {soll}.",
+      "konsequenz": "Startfehler: Das Mainboard meldet beim Einschalten 'CPU Fan Error' und hält den Start an, weil am Anschluss CPU_FAN kein Lüfter erkannt wird.",
+      "pruefpunkt": "einschalttest"
+    },
+    {
+      "id": "m2_sata_in_nvme_slot",
+      "klasse": 2,
+      "titel": "M.2-SATA-SSD in reinem NVMe-Slot",
+      "beispiel": "M.2-SATA-SSD in einen Slot ohne SATA-Unterstützung",
+      "erkennung": "SSD [type] = m2_sata und Slot [m2Slots.sata] = false",
+      "erklaerung": "{teil} ist eine M.2-SATA-SSD. Der Slot unterstützt nur NVMe, die SSD passt mechanisch, wird aber nicht angesprochen.",
+      "loesung": "Verwende einen M.2-Slot mit SATA-Unterstützung.",
+      "konsequenz": "Laufwerk fehlt: Die SSD wird beim Start nicht erkannt und taucht nicht als Laufwerk auf.",
+      "pruefpunkt": "einschalttest"
+    },
+    {
+      "id": "netzteil_zu_schwach",
+      "klasse": 2,
+      "titel": "Netzteil zu schwach für die Grafikkarte",
+      "beispiel": "RTX 5090 mit einem 750-W-Netzteil",
+      "erkennung": "Netzteil [wattage] kleiner als GPU [recommendedPsuW]",
+      "erklaerung": "Das Netzteil liefert {ist} W, für {teil} werden mindestens {soll} W empfohlen.",
+      "loesung": "Verwende ein Netzteil mit mindestens {soll} W.",
+      "konsequenz": "Abschaltung unter Last: Bei hoher Grafiklast löst der Überlastschutz des Netzteils aus und der PC geht plötzlich aus.",
+      "pruefpunkt": "lasttest"
+    },
+    {
+      "id": "ram_single_channel",
+      "klasse": 3,
+      "titel": "RAM läuft nur im Single-Channel",
+      "beispiel": "Zwei Riegel in A1 und A2 statt A2 und B2",
+      "erkennung": "Alle eingebauten RAM-Riegel liegen im selben Kanal [ramSlots.channel], obwohl ein zweiter Kanal frei ist",
+      "erklaerung": "Beide Riegel stecken in Kanal {ist}. So arbeitet der Speicher nur im Single-Channel-Modus mit halber Bandbreite.",
+      "loesung": "Stecke die Riegel in die Slots {soll} (siehe Handbuch des Mainboards).",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "ram_nicht_empfohlener_slot",
+      "klasse": 3,
+      "titel": "RAM-Riegel nicht im empfohlenen Slot",
+      "beispiel": "Einen einzelnen Riegel in A1 statt A2 stecken",
+      "erkennung": "Ein einzelner Riegel steckt nicht im Slot mit [ramSlots.installOrder] = 1",
+      "erklaerung": "Der Riegel steckt in {ist}. Der Hersteller empfiehlt für den ersten Riegel {soll}, weil dieser Slot am stabilsten läuft.",
+      "loesung": "Stecke den Riegel in {soll}.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "ram_zu_schnell",
+      "klasse": 3,
+      "titel": "RAM schneller als von der CPU unterstützt",
+      "beispiel": "DDR5-6000 mit einer CPU, die offiziell DDR5-5200 kann",
+      "erkennung": "RAM [speedMhz] größer als CPU [ddr4MaxSpeedMhz] bzw. [ddr5MaxSpeedMhz]",
+      "erklaerung": "{teil} ist für {ist} MHz ausgelegt, die CPU unterstützt offiziell {soll} MHz. Ohne XMP/EXPO-Profil im BIOS läuft der Speicher langsamer.",
+      "loesung": "Aktiviere später im BIOS das XMP/EXPO-Profil oder wähle langsameren Speicher.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "gpu_nicht_im_cpu_slot",
+      "klasse": 3,
+      "titel": "Grafikkarte im langsameren x16-Slot",
+      "beispiel": "Grafikkarte in den unteren x16-Slot (nur x4 elektrisch) stecken",
+      "erkennung": "GPU in Slot mit [pcieSlots.lanes] kleiner als GPU [pcieLanes], während ein freier Slot mit mehr Lanes existiert",
+      "erklaerung": "Der Slot ist zwar x16 lang, ist aber nur mit {ist} Lanes angebunden. {teil} kann {soll} Lanes nutzen.",
+      "loesung": "Verwende den obersten x16-Slot, er ist direkt mit der CPU verbunden.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "m2_langsamer_slot",
+      "klasse": 3,
+      "titel": "NVMe-SSD im langsameren M.2-Slot",
+      "beispiel": "PCIe-4.0-SSD im PCIe-3.0-Slot, obwohl ein 4.0-Slot frei ist",
+      "erkennung": "PCIe-Generation der SSD [interfaceName] größer als Slot [m2Slots.pcieGen], während ein freier schnellerer Slot existiert",
+      "erklaerung": "{teil} unterstützt PCIe {ist}, der Slot nur PCIe {soll}. Die SSD läuft dadurch langsamer als möglich.",
+      "loesung": "Verwende einen freien M.2-Slot mit höherer PCIe-Generation.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    },
+    {
+      "id": "luefter_falsche_richtung",
+      "klasse": 3,
+      "titel": "Gehäuselüfter falsch herum eingebaut",
+      "beispiel": "Frontlüfter bläst Luft aus dem Gehäuse heraus",
+      "erkennung": "Lüftermontage mit Merkmal 'umgedreht' (Luftstrom entgegen [fanMounts.airflow])",
+      "erklaerung": "Der Lüfter an dieser Position soll {soll}, er ist aber so eingebaut, dass er {ist}. Der Luftstrom im Gehäuse arbeitet dann gegeneinander.",
+      "loesung": "Dreh den Lüfter um. Die Pfeile am Rahmen zeigen die Luftrichtung.",
+      "konsequenz": "",
+      "pruefpunkt": ""
+    }
+  ]
+}

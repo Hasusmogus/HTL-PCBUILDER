@@ -88,6 +88,62 @@ Vorhandene Bauteile:
    `.glb`), `modelFile` der Pfad relativ zu `Assets/Models`. Snap-Namen exakt
    so übernehmen, wie sie im Modell heißen.
 
+## Teile-Auswahl
+
+Das Auswahlmenü in der Werkstatt zeigt alle Bauteile aus `parts.json`: links die
+Kategorien, oben ein Suchfeld nach Namen. Ein Klick auf ein Teil legt es auf
+einen freien Platz auf der Werkbank, **Entfernen** nimmt es wieder weg. Die
+Taste **T** öffnet und schließt das Menü.
+
+Für das Bausystem trägt jedes Teil auf dem Tisch die Komponente `BauTeil`:
+
+```csharp
+arbeitsTisch.TeilBereitgestellt += teil => { /* neues Teil: teil.TeilId, teil.gameObject */ };
+teil.Eingebaut = true;   // nach der Montage, danach zählt es nicht mehr als "auf dem Tisch"
+```
+
+**PC Builder → Teile-Auswahl einrichten** legt das Menü in der Werkstatt-Szene
+an und ordnet jedem `modelFile` sein Modell zu (`Assets/Models/TeileModelle.asset`).
+Den Befehl erneut ausführen, wenn in `parts.json` ein neues Modell dazukommt
+oder die Werkstatt-Szene neu aufgebaut wurde. Liegt ein Teil falsch herum auf
+dem Tisch, lässt sich seine `Ausrichtung` in diesem Asset ändern.
+
+## Fehler-Feedback
+
+Häufige Anfängerfehler stehen im Fehlerkatalog
+`Assets/Models/JSON/fehlerkatalog.json`, jeweils mit Klasse, Erkennungsmerkmal
+und Erklärung. Die Erkennung steckt in `Assets/Scripts/Fehler/FehlerRegeln.cs`
+unter derselben `id`.
+
+| Klasse | Verhalten |
+| --- | --- |
+| 1 – physisch unmöglich | Montage wird abgelehnt, das Teil prallt zurück, die Ursache wird rot hervorgehoben und erklärt |
+| 2 – montierbar, aber falsch | Warnung mit „Abbrechen“ / „Trotzdem fortfahren“; die Konsequenz zeigt sich später am Prüfpunkt |
+| 3 – funktioniert, aber suboptimal | Hinweis unten rechts, ohne Unterbrechung |
+
+Das Bausystem bindet es so ein (ids aus `parts.json`, Snap-Namen wie im Modell):
+
+```csharp
+var versuch = new MontageVersuch
+{
+    teilId = "ram-corsair-vengeance-32gb-ddr5-6000-cl30", teilObjekt = ram,
+    zielTeilId = "mb-asrock-b650e-pg-riptide-wifi", zielSnap = "Snap_RAM_A2", zielObjekt = board
+};
+FehlerFeedback.Instance.PruefeMontage(versuch,
+    erlaubt: () => { /* Teil einrasten */ FehlerFeedback.Instance.MeldeEinbau(versuch); },
+    abgelehnt: () => { /* Teil zurück in die Hand */ });
+
+FehlerFeedback.Instance.Bauzustand.Setze(Zustand.AbstandshalterMontiert);  // Zustände ohne eigenes Teil
+FehlerFeedback.Instance.MeldeAusbau(board);                                // Teil wieder entfernt
+FehlerFeedback.Instance.LoesePruefpunktAus("einschalttest");               // Einschalten, Temperatur-, Lasttest
+```
+
+Kühlerhalterung bzw. Kabelstecker gibt man in `variante` an
+(`"CPUCooler_Mount_AM5"`, `"Plug_Board_ATX24"`), Zustände des Teils in
+`merkmale` (`Merkmal.Verdreht`, `Merkmal.Schutzfolie`, `Merkmal.Umgedreht` …).
+Das Objekt „Fehler-Feedback“ und die Prüfpunkte legt
+**PC Builder → Fehler-Feedback einrichten** in der Werkstatt-Szene an.
+
 ## Lizenz
 
 Veröffentlicht unter der GNU General Public License v2.0. Details siehe

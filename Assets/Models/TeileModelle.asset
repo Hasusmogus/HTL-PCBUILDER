@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3548f7d706dfefd1cbc96345a7338d97, type: 3}
+  m_Name: TeileModelle
+  m_EditorClassIdentifier: Assembly-CSharp::PCBuilder.Teile.TeileModelle
+  eintraege:
+  - modelFile: Gltbs/PCCase_Mid.glb
+    modell: {fileID: -7989014707264965441, guid: 3ae5606b96dc64ee587d9b7e4bdc71b4, type: 3}
+    ausrichtung: {x: 0, y: 90, z: 90}
+  - modelFile: Gltbs/MB_AM4_ATX01.glb
+    modell: {fileID: 5509340559948515368, guid: a86845a0874996420b8ffb48ea3a795b, type: 3}
+    ausrichtung: {x: 0, y: 90, z: 90}
+  - modelFile: Gltbs/MB_AM5_ATX01.glb
+    modell: {fileID: -840371408512917201, guid: 7a8c0a4097bc725dfb6afdcdd4cc1525, type: 3}
+    ausrichtung: {x: 0, y: 90, z: 90}
+  - modelFile: Gltbs/MB_LGA1700_ATX01.glb
+    modell: {fileID: -5469856088616180943, guid: afd0d6632c68d89e098e883a4c00a324, type: 3}
+    ausrichtung: {x: 0, y: 90, z: 90}
+  - modelFile: Gltbs/MB_LGA1851_ATX01.glb
+    modell: {fileID: 324993334134195181, guid: d514cc9618c8c661595b599a3da6a785, type: 3}
+    ausrichtung: {x: 0, y: 90, z: 90}
+  - modelFile: Gltbs/CPU_AM4.glb
+    modell: {fileID: -4268850544355278617, guid: 0525efd2f551138159d24961ccb82bb3, type: 3}
+    ausrichtung: {x: 0, y: 0, z: 90}
+  - modelFile: Gltbs/CPU_AM5.glb
+    modell: {fileID: 4713147375274334427, guid: 8323104ea085a047b9b2543c4d4360c6, type: 3}
+    ausrichtung: {x: 0, y: 0, z: 90}
+  - modelFile: Gltbs/CPU_LGA1700.glb
+    modell: {fileID: 6535935612915482025, guid: e9b5b7183b98797a9a7746d45ca49901, type: 3}
+    ausrichtung: {x: 0, y: 0, z: 90}
+  - modelFile: Gltbs/CPU_LGA1851.glb
+    modell: {fileID: -8712931454958557548, guid: 3e4456b4d2684a05fae671e3a44c204e, type: 3}
+    ausrichtung: {x: 0, y: 0, z: 90}
+  - modelFile: Gltbs/CPUCooler_Tower120.glb
+    modell: {fileID: 7034773265425961730, guid: e5c9d520ff96cd85f93999aee95a6c37, type: 3}
+    ausrichtung: {x: -90, y: 0, z: 0}
+  - modelFile: Gltbs/ThermalPaste_Syringe.glb
+    modell: {fileID: -6715020667029779584, guid: 8aae992c70882f232a3e6181d940840f, type: 3}
+    ausrichtung: {x: 0, y: 0, z: 0}
+  - modelFile: Gltbs/RAM_DDR4.glb
+    modell: {fileID: 6332466396634912593, guid: 09a04278e15953cb09b0936fda08ae48, type: 3}
+    ausrichtung: {x: -90, y: 0, z: 0}
+  - modelFile: Gltbs/RAM_DDR5.glb
+    modell: {fileID: -2919290926400548608, guid: 2afde303e29b898998843de560a2c2d1, type: 3}
+    ausrichtung: {x: -90, y: 0, z: 0}
+  - modelFile: Gltbs/GPU_GT1030class.glb
+    modell: {fileID: -666000348177278706, guid: 133b391c1941943f58d6fd325ae1e81d, type: 3}
+    ausrichtung: {x: 180, y: 0, z: 0}
+  - modelFile: Gltbs/GPU_RTX3060Ti_class.glb
+    modell: {fileID: -4285193037860581014, guid: 22cc576240fc5915a9a811c1897523ab, type: 3}
+    ausrichtung: {x: 180, y: 0, z: 0}
+  - modelFile: Gltbs/GPU_ArcB580_class.glb
+    modell: {fileID: 254918055104400011, guid: caac3d79c645002ba848a28ab812618f, type: 3}
+    ausrichtung: {x: 180, y: 0, z: 0}
+  - modelFile: Gltbs/GPU_RTX5090_class.glb
+    modell: {fileID: 9105208028245792037, guid: 8a10e2d4cd010edb8bb259d6295fcfe5, type: 3}
+    ausrichtung: {x: 180, y: 0, z: 0}
+  - modelFile: Gltbs/SSD_M2_2280.glb
+    modell: {fileID: -2780470537390197680, guid: 29b8b99d34db4beafacec8918a954adb, type: 3}
+    ausrichtung: {x: 0, y: 0, z: 90}
+  - modelFile: Gltbs/SSD_SATA_25.glb
+    modell: {fileID: 8258305284636092657, guid: 1d5e8a4c9be7862bfb4ad74dc3e1356a, type: 3}
+    ausrichtung: {x: 0, y: 0, z: -90}
+  - modelFile: Gltbs/HDD_SATA_35.glb
+    modell: {fileID: 8310167341670541812, guid: 39c27f6a8a5f778c99b057e9ebd5bef8, type: 3}
+    ausrichtung: {x: 0, y: 0, z: 0}
+  - modelFile: Gltbs/NIC_X540T2class.glb
+    modell: {fileID: -7015970583459552562, guid: aa02f20fcf541616d9bf48ca52e5a928, type: 3}
+    ausrichtung: {x: 180, y: 0, z: 0}
+  - modelFile: Gltbs/PSU.glb
+    modell: {fileID: 9002127586018757861, guid: f25ca237b97d1e44ea5670a2943d0f38, type: 3}
+    ausrichtung: {x: 180, y: 0, z: 0}
+  - modelFile: Gltbs/Fan_120.glb
+    modell: {fileID: -3812909309269986984, guid: a3e9725e48375f946bffe12874d7f70d, type: 3}
+    ausrichtung: {x: -90, y: 0, z: 0}
+  - modelFile: Gltbs/Fan_140.glb
+    modell: {fileID: -6692923001911062079, guid: c3ff07905c4cbfbe3857d6e9c86b3d5b, type: 3}
+    ausrichtung: {x: -90, y: 0, z: 0}
+  - modelFile: Gltbs/Cable_ATX24.glb
+    modell: {fileID: -8079541811262945825, guid: 39146e856dde68017a220eeae3579082, type: 3}
+    ausrichtung: {x: -90, y: 0, z: 0}
+  - modelFile: Gltbs/Cable_EPS8.glb
+    modell: {fileID: 1638692584314188593, guid: 57349824faef6456abd1c1ac2412fd9a, type: 3}
+    ausrichtung: {x: 0, y: 0, z: 90}
+  - modelFile: Gltbs/Cable_PCIe8.glb
+    modell: {fileID: 7746822515222366457, guid: 7ed4541a6ec64a3f5ae4f79d9b1baf98, type: 3}
+    ausrichtung: {x: 0, y: 0, z: 90}
+  - modelFile: Gltbs/Cable_12V2x6.glb
+    modell: {fileID: 2256398842017925733, guid: c77c42bd6df36d9f4b5b373286d6405a, type: 3}
+    ausrichtung: {x: -90, y: 0, z: 0}
+  - modelFile: Gltbs/Cable_SATA_Data.glb
+    modell: {fileID: -8114417688568365298, guid: 41ffb5205e06842dfa41361f3c4084da, type: 3}
+    ausrichtung: {x: 0, y: 0, z: 90}
+  - modelFile: Gltbs/Cable_SATA_Power.glb
+    modell: {fileID: 727937283121815535, guid: 12de6307a84e8e1e4b653c803352045e, type: 3}
+    ausrichtung: {x: 0, y: 0, z: 90}
+  - modelFile: Gltbs/Cables_Fan.glb
+    modell: {fileID: -9077318807458010155, guid: cbc1589f4a055427e853b756ea2ea10b, type: 3}
+    ausrichtung: {x: -90, y: 0, z: 0}
+  - modelFile: Gltbs/Cables_FrontPanel.glb
+    modell: {fileID: 5984767158246967802, guid: 704ba3d504b2a8672b4dfd9af2454208, type: 3}
+    ausrichtung: {x: -90, y: 0, z: 0}

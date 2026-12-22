@@ -1,0 +1,127 @@
+/* Fehler-Feedback: Karten für Klasse 1 (rot), Klasse 2 (orange), Klasse 3 (blau)
+   und die Konsequenzen am Prüfpunkt. Farben passend zum Start Screen. */
+
+.fehler-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.fehler-karte {
+    background-color: rgba(24, 26, 32, 0.94);
+    border-left-width: 6px;
+    border-radius: 8px;
+    padding: 16px 20px;
+    max-width: 560px;
+    flex-shrink: 0;
+}
+
+.fehler-karte--klasse1 { border-left-color: rgb(225, 70, 60); }
+.fehler-karte--klasse2 { border-left-color: rgb(240, 160, 40); }
+.fehler-karte--klasse3 { border-left-color: rgb(90, 150, 255); }
+.fehler-karte--konsequenz { border-left-color: rgb(225, 70, 60); }
+
+.fehler-kopf {
+    font-size: 14px;
+    color: rgb(150, 156, 170);
+    margin-bottom: 4px;
+}
+
+.fehler-titel {
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: rgb(235, 238, 245);
+    white-space: normal;
+    margin-bottom: 8px;
+}
+
+.fehler-text {
+    font-size: 17px;
+    color: rgb(210, 214, 222);
+    white-space: normal;
+    margin-bottom: 6px;
+}
+
+.fehler-loesung {
+    font-size: 17px;
+    color: rgb(150, 220, 160);
+    white-space: normal;
+}
+
+.fehler-konsequenz {
+    font-size: 17px;
+    color: rgb(255, 170, 160);
+    white-space: normal;
+    margin-top: 6px;
+}
+
+.fehler-knoepfe {
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+.fehler-knopf {
+    height: 40px;
+    padding: 0 18px;
+    margin-left: 10px;
+    font-size: 17px;
+    color: rgb(235, 238, 245);
+    background-color: rgb(52, 58, 72);
+    border-width: 0;
+    border-radius: 6px;
+}
+
+.fehler-knopf:hover { background-color: rgb(70, 110, 200); }
+.fehler-knopf:active { background-color: rgb(50, 85, 160); }
+
+.fehler-knopf--warnung { background-color: rgb(120, 70, 20); }
+.fehler-knopf--warnung:hover { background-color: rgb(170, 100, 30); }
+
+/* Klasse 1: oben in der Mitte, blockiert nichts */
+.fehler-oben {
+    position: absolute;
+    top: 24px;
+    left: 0;
+    right: 0;
+    align-items: center;
+}
+
+/* Klasse 2: Dialog in der Mitte mit abgedunkeltem Hintergrund */
+.fehler-dialog-hintergrund {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    align-items: center;
+    justify-content: center;
+}
+
+/* Klasse 3: Hinweise unten rechts, stapeln sich */
+.fehler-hinweise {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    align-items: flex-end;
+}
+
+.fehler-hinweise > .fehler-karte {
+    margin-top: 10px;
+    max-width: 440px;
+}
+
+/* Konsequenzen am Prüfpunkt: links */
+.fehler-links {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+}
+
+.fehler-links > .fehler-karte {
+    margin-bottom: 10px;
+    max-width: 460px;
+}
